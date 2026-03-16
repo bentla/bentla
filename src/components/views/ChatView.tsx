@@ -144,7 +144,7 @@ export function ChatView({ targetUserId }: ChatViewProps) {
   const selectedConv = conversations.find((c) => c.user.id === selectedUserId);
 
   return (
-    <div style={{ height: "calc(100vh - 0px)", display: "flex", flexDirection: "column" }}>
+    <div style={{ height: "100vh", display: "flex", flexDirection: "column", overflow: "hidden" }}>
       {/* Add contact modal */}
       {showAddContact && isCoach && (
         <div style={{

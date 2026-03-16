@@ -18,6 +18,8 @@ export default function DashboardPage() {
   const [activeView, setActiveView] = useState<View>("dashboard");
   const [unreadCount, setUnreadCount] = useState(0);
   const [chatTargetId, setChatTargetId] = useState<string | undefined>();
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
     if (status === "unauthenticated") {
@@ -26,6 +28,14 @@ export default function DashboardPage() {
   }, [status, router]);
 
   useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth <= 768);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
+  useEffect(() => {
+    if (!session) return;
     const fetchUnread = async () => {
       try {
         const res = await fetch("/api/messages");
@@ -41,7 +51,7 @@ export default function DashboardPage() {
     fetchUnread();
     const interval = setInterval(fetchUnread, 15000);
     return () => clearInterval(interval);
-  }, []);
+  }, [session]);
 
   if (status === "loading") {
     return (
@@ -65,7 +75,7 @@ export default function DashboardPage() {
 
   if (!session) return null;
 
-  const sidebarWidth = 220;
+  const marginLeft = isMobile ? 0 : (sidebarCollapsed ? 72 : 220);
 
   function openChatWith(userId: string) {
     setChatTargetId(userId);
@@ -74,33 +84,30 @@ export default function DashboardPage() {
 
   return (
     <div style={{ display: "flex", minHeight: "100vh", background: "#0A0A0A" }}>
-      <Sidebar activeView={activeView} onNavigate={setActiveView} unreadCount={unreadCount} />
+      <Sidebar
+        activeView={activeView}
+        onNavigate={setActiveView}
+        unreadCount={unreadCount}
+        collapsed={sidebarCollapsed}
+        onCollapsedChange={setSidebarCollapsed}
+      />
 
       {/* Main content */}
       <main style={{
-        marginLeft: sidebarWidth,
+        marginLeft,
         flex: 1,
         minHeight: "100vh",
-        paddingBottom: 80, // mobile bottom bar clearance
+        paddingBottom: isMobile ? 80 : 0,
+        transition: "margin-left 0.2s ease",
+        overflowX: "hidden",
       }}>
         {activeView === "dashboard" && (
-          <DashboardView
-            onNavigate={setActiveView}
-            onOpenChat={openChatWith}
-          />
+          <DashboardView onNavigate={setActiveView} onOpenChat={openChatWith} />
         )}
-        {activeView === "programs" && (
-          <ProgramsView />
-        )}
-        {activeView === "session" && (
-          <SessionView />
-        )}
-        {activeView === "chat" && (
-          <ChatView targetUserId={chatTargetId} />
-        )}
-        {activeView === "profile" && (
-          <ProfileView />
-        )}
+        {activeView === "programs" && <ProgramsView />}
+        {activeView === "session" && <SessionView />}
+        {activeView === "chat" && <ChatView targetUserId={chatTargetId} />}
+        {activeView === "profile" && <ProfileView />}
       </main>
     </div>
   );
