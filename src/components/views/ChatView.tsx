@@ -1,0 +1,361 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { useSession } from "next-auth/react";
+
+interface Message {
+  id: string;
+  content: string;
+  senderId: string;
+  createdAt: string;
+  sender: { id: string; name: string; avatar: string | null };
+}
+
+interface Conversation {
+  user: { id: string; name: string; avatar: string | null; role: string };
+  lastMessage: string;
+  lastDate: string;
+  unread: number;
+}
+
+interface ChatViewProps {
+  targetUserId?: string;
+}
+
+function Avatar({ name, size = 36, color = "#7501D9" }: { name: string; size?: number; color?: string }) {
+  return (
+    <div style={{
+      width: size, height: size, borderRadius: "50%", flexShrink: 0,
+      background: `${color}33`,
+      display: "flex", alignItems: "center", justifyContent: "center",
+      color, fontWeight: 700, fontSize: Math.floor(size * 0.38)
+    }}>
+      {name?.[0]?.toUpperCase() || "?"}
+    </div>
+  );
+}
+
+export function ChatView({ targetUserId }: ChatViewProps) {
+  const { data: session } = useSession();
+  const [conversations, setConversations] = useState<Conversation[]>([]);
+  const [selectedUserId, setSelectedUserId] = useState<string | null>(targetUserId || null);
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [newMessage, setNewMessage] = useState("");
+  const [loadingConvs, setLoadingConvs] = useState(true);
+  const [loadingMsgs, setLoadingMsgs] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [showAddContact, setShowAddContact] = useState(false);
+  const [contactEmail, setContactEmail] = useState("");
+  const [contactError, setContactError] = useState("");
+  const bottomRef = useRef<HTMLDivElement>(null);
+  const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const isCoach = session?.user?.role === "coach";
+
+  async function loadConversations() {
+    try {
+      const res = await fetch("/api/messages");
+      if (res.ok) {
+        const data = await res.json();
+        setConversations(Array.isArray(data) ? data : []);
+      }
+    } catch {
+      // ignore
+    }
+    setLoadingConvs(false);
+  }
+
+  async function loadMessages(userId: string) {
+    setLoadingMsgs(true);
+    try {
+      const res = await fetch(`/api/messages?with=${userId}`);
+      if (res.ok) {
+        const data = await res.json();
+        setMessages(Array.isArray(data) ? data : []);
+      }
+    } catch {
+      // ignore
+    }
+    setLoadingMsgs(false);
+  }
+
+  useEffect(() => {
+    loadConversations();
+  }, []);
+
+  useEffect(() => {
+    if (targetUserId) {
+      setSelectedUserId(targetUserId);
+    }
+  }, [targetUserId]);
+
+  useEffect(() => {
+    if (selectedUserId) {
+      loadMessages(selectedUserId);
+      if (pollRef.current) clearInterval(pollRef.current);
+      pollRef.current = setInterval(() => loadMessages(selectedUserId), 5000);
+    }
+    return () => {
+      if (pollRef.current) clearInterval(pollRef.current);
+    };
+  }, [selectedUserId]);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
+
+  async function sendMessage() {
+    if (!newMessage.trim() || !selectedUserId || sending) return;
+    setSending(true);
+    try {
+      const res = await fetch("/api/messages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ receiverId: selectedUserId, content: newMessage }),
+      });
+      if (res.ok) {
+        const msg = await res.json();
+        setMessages([...messages, msg]);
+        setNewMessage("");
+        loadConversations();
+      }
+    } catch {
+      // ignore
+    }
+    setSending(false);
+  }
+
+  async function addContact() {
+    setContactError("");
+    const res = await fetch("/api/clients", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: contactEmail }),
+    });
+    if (res.ok) {
+      setShowAddContact(false);
+      setContactEmail("");
+      loadConversations();
+    } else {
+      const data = await res.json();
+      setContactError(data.error || "Erreur");
+    }
+  }
+
+  const selectedConv = conversations.find((c) => c.user.id === selectedUserId);
+
+  return (
+    <div style={{ height: "calc(100vh - 0px)", display: "flex", flexDirection: "column" }}>
+      {/* Add contact modal */}
+      {showAddContact && isCoach && (
+        <div style={{
+          position: "fixed", inset: 0, background: "rgba(0,0,0,0.85)", zIndex: 200,
+          display: "flex", alignItems: "center", justifyContent: "center", padding: 24
+        }}>
+          <div className="card" style={{ width: 400, padding: 28 }}>
+            <h2 style={{ fontSize: 22, marginBottom: 16 }}>Ajouter un athlète</h2>
+            <input
+              value={contactEmail}
+              onChange={(e) => setContactEmail(e.target.value)}
+              placeholder="Email de l'athlète"
+              style={{ width: "100%", padding: "12px 14px", fontSize: 14, marginBottom: 12 }}
+              onKeyDown={(e) => e.key === "Enter" && addContact()}
+            />
+            {contactError && (
+              <div style={{ color: "#FF4444", fontSize: 13, marginBottom: 12 }}>{contactError}</div>
+            )}
+            <div style={{ display: "flex", gap: 10 }}>
+              <button className="btn-primary" style={{ flex: 1, padding: "10px 0" }} onClick={addContact}>Ajouter</button>
+              <button className="btn-ghost" style={{ flex: 1, padding: "10px 0" }} onClick={() => { setShowAddContact(false); setContactError(""); }}>Annuler</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div style={{ display: "flex", flex: 1, overflow: "hidden" }}>
+        {/* Conversations list */}
+        <div style={{
+          width: 280, flexShrink: 0,
+          borderRight: "1px solid rgba(255,255,255,0.06)",
+          display: "flex", flexDirection: "column",
+          background: "#111111"
+        }}>
+          <div style={{
+            padding: "20px 16px 12px",
+            borderBottom: "1px solid rgba(255,255,255,0.06)",
+            display: "flex", justifyContent: "space-between", alignItems: "center"
+          }}>
+            <h2 style={{ fontSize: 20 }}>Messages</h2>
+            {isCoach && (
+              <button
+                onClick={() => setShowAddContact(true)}
+                style={{
+                  width: 30, height: 30, borderRadius: 6,
+                  background: "rgba(117,1,217,0.15)", border: "1px solid rgba(117,1,217,0.3)",
+                  color: "#7501D9", fontSize: 18, cursor: "pointer",
+                  display: "flex", alignItems: "center", justifyContent: "center"
+                }}
+                title="Ajouter un athlète"
+              >+</button>
+            )}
+          </div>
+
+          <div style={{ flex: 1, overflowY: "auto" }}>
+            {loadingConvs ? (
+              <div style={{ padding: 20, color: "#A0A0A0", fontSize: 13 }}>Chargement...</div>
+            ) : conversations.length === 0 ? (
+              <div style={{ padding: 24, textAlign: "center", color: "#555", fontSize: 13 }}>
+                Aucune conversation
+                {isCoach && (
+                  <div style={{ marginTop: 12 }}>
+                    <button
+                      onClick={() => setShowAddContact(true)}
+                      style={{ color: "#7501D9", background: "none", border: "none", cursor: "pointer", fontSize: 13 }}
+                    >
+                      + Ajouter un athlète
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              conversations.map((conv) => (
+                <button
+                  key={conv.user.id}
+                  onClick={() => setSelectedUserId(conv.user.id)}
+                  style={{
+                    width: "100%", display: "flex", alignItems: "center", gap: 12,
+                    padding: "14px 16px",
+                    border: "none", cursor: "pointer",
+                    borderBottom: "1px solid rgba(255,255,255,0.04)",
+                    background: selectedUserId === conv.user.id ? "rgba(117,1,217,0.1)" : "transparent",
+                    borderLeft: selectedUserId === conv.user.id ? "2px solid #7501D9" : "2px solid transparent",
+                    transition: "all 0.15s"
+                  }}
+                >
+                  <Avatar name={conv.user.name} />
+                  <div style={{ flex: 1, textAlign: "left", overflow: "hidden" }}>
+                    <div style={{ color: "white", fontSize: 13, fontWeight: conv.unread ? 600 : 400, marginBottom: 3 }}>
+                      {conv.user.name}
+                    </div>
+                    <div style={{
+                      color: "#555", fontSize: 11,
+                      whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis"
+                    }}>
+                      {conv.lastMessage}
+                    </div>
+                  </div>
+                  {conv.unread > 0 && (
+                    <div style={{
+                      background: "#7501D9", color: "white", borderRadius: "50%",
+                      width: 18, height: 18, fontSize: 10, fontWeight: 700,
+                      display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0
+                    }}>
+                      {conv.unread > 9 ? "9+" : conv.unread}
+                    </div>
+                  )}
+                </button>
+              ))
+            )}
+          </div>
+        </div>
+
+        {/* Chat area */}
+        <div style={{ flex: 1, display: "flex", flexDirection: "column", overflow: "hidden" }}>
+          {!selectedUserId ? (
+            <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: 12, color: "#555" }}>
+              <div style={{ fontSize: 48 }}>💬</div>
+              <p style={{ fontSize: 14 }}>Sélectionnez une conversation</p>
+            </div>
+          ) : (
+            <>
+              {/* Chat header */}
+              <div style={{
+                padding: "16px 24px",
+                borderBottom: "1px solid rgba(255,255,255,0.06)",
+                display: "flex", alignItems: "center", gap: 14,
+                background: "#111111"
+              }}>
+                {selectedConv ? (
+                  <>
+                    <Avatar name={selectedConv.user.name} />
+                    <div>
+                      <div style={{ color: "white", fontWeight: 600, fontSize: 14 }}>{selectedConv.user.name}</div>
+                      <div style={{ color: "#7501D9", fontSize: 11, textTransform: "uppercase" }}>
+                        {selectedConv.user.role === "coach" ? "Coach" : "Athlète"}
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <div style={{ color: "#A0A0A0", fontSize: 13 }}>Conversation</div>
+                )}
+              </div>
+
+              {/* Messages */}
+              <div style={{ flex: 1, overflowY: "auto", padding: "20px 24px", display: "flex", flexDirection: "column", gap: 12 }}>
+                {loadingMsgs ? (
+                  <div style={{ textAlign: "center", color: "#555", fontSize: 13 }}>Chargement...</div>
+                ) : messages.length === 0 ? (
+                  <div style={{ textAlign: "center", color: "#555", fontSize: 13, marginTop: 40 }}>
+                    Démarrez la conversation 👊
+                  </div>
+                ) : (
+                  messages.map((msg) => {
+                    const isMe = msg.senderId === session?.user?.id;
+                    return (
+                      <div key={msg.id} style={{
+                        display: "flex",
+                        justifyContent: isMe ? "flex-end" : "flex-start",
+                        gap: 10, alignItems: "flex-end"
+                      }}>
+                        {!isMe && <Avatar name={msg.sender.name} size={28} />}
+                        <div style={{ maxWidth: "65%" }}>
+                          <div style={{
+                            background: isMe ? "#7501D9" : "rgba(255,255,255,0.07)",
+                            color: "white", padding: "10px 14px",
+                            borderRadius: isMe ? "14px 14px 2px 14px" : "14px 14px 14px 2px",
+                            fontSize: 14, lineHeight: 1.5,
+                            boxShadow: isMe ? "0 2px 12px rgba(117,1,217,0.3)" : "none"
+                          }}>
+                            {msg.content}
+                          </div>
+                          <div style={{ color: "#444", fontSize: 10, marginTop: 3, textAlign: isMe ? "right" : "left" }}>
+                            {new Date(msg.createdAt).toLocaleTimeString("fr", { hour: "2-digit", minute: "2-digit" })}
+                          </div>
+                        </div>
+                        {isMe && <Avatar name={session?.user?.name || "?"} size={28} />}
+                      </div>
+                    );
+                  })
+                )}
+                <div ref={bottomRef} />
+              </div>
+
+              {/* Input */}
+              <div style={{
+                padding: "16px 24px",
+                borderTop: "1px solid rgba(255,255,255,0.06)",
+                background: "#111111",
+                display: "flex", gap: 10
+              }}>
+                <input
+                  value={newMessage}
+                  onChange={(e) => setNewMessage(e.target.value)}
+                  onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && sendMessage()}
+                  placeholder="Écrire un message..."
+                  style={{ flex: 1, padding: "12px 16px", fontSize: 14, borderRadius: 10 }}
+                />
+                <button
+                  onClick={sendMessage}
+                  disabled={!newMessage.trim() || sending}
+                  className="btn-primary"
+                  style={{ padding: "10px 20px", fontSize: 14, borderRadius: 10 }}
+                >
+                  Envoyer
+                </button>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

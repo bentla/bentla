@@ -1,0 +1,489 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useSession } from "next-auth/react";
+
+interface Video {
+  id: string;
+  title: string;
+  url: string;
+  description?: string;
+  week: number;
+  day: number;
+  order: number;
+  duration?: number;
+}
+
+interface Program {
+  id: string;
+  title: string;
+  description?: string;
+  level: string;
+  category: string;
+  duration: number;
+  coverImage?: string;
+  videos: Video[];
+  _count?: { videos: number; assignments: number };
+  assignments?: Array<{ client: { id: string; name: string } }>;
+  // For client view
+  program?: Program;
+  currentWeek?: number;
+  status?: string;
+}
+
+const levelColors: Record<string, string> = {
+  beginner: "#22D15E",
+  intermediate: "#FF8C00",
+  advanced: "#FF4444",
+};
+
+const categoryIcons: Record<string, string> = {
+  technique: "🥊",
+  conditioning: "💪",
+  strength: "🏋️",
+  sparring: "⚔️",
+};
+
+function VideoCard({ video, onPlay }: { video: Video; onPlay: (url: string, title: string) => void }) {
+  const getYouTubeId = (url: string) => {
+    const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([a-zA-Z0-9_-]{11})/);
+    return match ? match[1] : null;
+  };
+
+  const ytId = getYouTubeId(video.url);
+  const thumbnail = ytId ? `https://img.youtube.com/vi/${ytId}/mqdefault.jpg` : null;
+
+  return (
+    <div
+      className="card card-hover"
+      style={{ cursor: "pointer", overflow: "hidden" }}
+      onClick={() => onPlay(video.url, video.title)}
+    >
+      <div style={{
+        height: 100, background: "#111",
+        backgroundImage: thumbnail ? `url(${thumbnail})` : undefined,
+        backgroundSize: "cover", backgroundPosition: "center",
+        display: "flex", alignItems: "center", justifyContent: "center",
+        position: "relative"
+      }}>
+        {!thumbnail && <span style={{ fontSize: 28, opacity: 0.3 }}>▶</span>}
+        <div style={{
+          position: "absolute", inset: 0, background: "rgba(0,0,0,0.3)",
+          display: "flex", alignItems: "center", justifyContent: "center",
+          opacity: 0, transition: "opacity 0.2s"
+        }} className="play-overlay">
+          <div style={{
+            width: 40, height: 40, borderRadius: "50%",
+            background: "#7501D9",
+            display: "flex", alignItems: "center", justifyContent: "center",
+            fontSize: 16
+          }}>▶</div>
+        </div>
+      </div>
+      <div style={{ padding: "10px 12px" }}>
+        <div style={{ color: "white", fontSize: 12, fontWeight: 500, marginBottom: 4, lineHeight: 1.3 }}>
+          {video.title}
+        </div>
+        <div style={{ color: "#A0A0A0", fontSize: 11 }}>
+          S{video.week} · J{video.day}
+          {video.duration ? ` · ${Math.floor(video.duration / 60)}min` : ""}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function VideoPlayer({ url, title, onClose }: { url: string; title: string; onClose: () => void }) {
+  const getEmbedUrl = (url: string) => {
+    const ytMatch = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([a-zA-Z0-9_-]{11})/);
+    if (ytMatch) return `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1`;
+    return url;
+  };
+
+  return (
+    <div style={{
+      position: "fixed", inset: 0, background: "rgba(0,0,0,0.9)",
+      zIndex: 1000, display: "flex", flexDirection: "column",
+      alignItems: "center", justifyContent: "center", padding: 24
+    }}>
+      <div style={{ width: "100%", maxWidth: 900 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+          <h2 style={{ fontSize: 20, color: "white" }}>{title}</h2>
+          <button
+            onClick={onClose}
+            style={{
+              background: "rgba(255,255,255,0.1)", border: "none",
+              color: "white", width: 36, height: 36, borderRadius: 8,
+              cursor: "pointer", fontSize: 18
+            }}
+          >✕</button>
+        </div>
+        <div style={{ position: "relative", paddingBottom: "56.25%", height: 0 }}>
+          <iframe
+            src={getEmbedUrl(url)}
+            style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", borderRadius: 12, border: "none" }}
+            allowFullScreen
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function ProgramsView() {
+  const { data: session } = useSession();
+  const [programs, setPrograms] = useState<Program[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [selectedProgram, setSelectedProgram] = useState<Program | null>(null);
+  const [playingVideo, setPlayingVideo] = useState<{ url: string; title: string } | null>(null);
+  const [showCreate, setShowCreate] = useState(false);
+  const [clients, setClients] = useState<Array<{ id: string; name: string }>>([]);
+  const [showAssign, setShowAssign] = useState<string | null>(null);
+  const [assignClientId, setAssignClientId] = useState("");
+
+  const isCoach = session?.user?.role === "coach";
+
+  const [newProgram, setNewProgram] = useState({
+    title: "", description: "", level: "beginner",
+    category: "technique", duration: 4,
+    videos: [{ title: "", url: "", week: 1, day: 1, description: "" }]
+  });
+
+  useEffect(() => {
+    fetch("/api/programs")
+      .then((r) => r.json())
+      .then((d) => { setPrograms(Array.isArray(d) ? d : []); setLoading(false); })
+      .catch(() => setLoading(false));
+
+    if (isCoach) {
+      fetch("/api/clients").then((r) => r.json()).then((d) => setClients(Array.isArray(d) ? d : [])).catch(() => {});
+    }
+  }, [isCoach]);
+
+  async function createProgram() {
+    const res = await fetch("/api/programs", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(newProgram),
+    });
+    if (res.ok) {
+      const p = await res.json();
+      setPrograms([p, ...programs]);
+      setShowCreate(false);
+      setNewProgram({ title: "", description: "", level: "beginner", category: "technique", duration: 4, videos: [{ title: "", url: "", week: 1, day: 1, description: "" }] });
+    }
+  }
+
+  async function assignProgram(programId: string) {
+    await fetch("/api/programs/assign", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ programId, clientId: assignClientId }),
+    });
+    setShowAssign(null);
+    setAssignClientId("");
+  }
+
+  const addVideoField = () => {
+    setNewProgram({ ...newProgram, videos: [...newProgram.videos, { title: "", url: "", week: 1, day: 1, description: "" }] });
+  };
+
+  const getProgramData = (p: Program) => isCoach ? p : (p as unknown as { program: Program }).program || p;
+
+  if (loading) return <div style={{ padding: 32, color: "#A0A0A0" }}>Chargement des programmes...</div>;
+
+  // Detail view
+  if (selectedProgram) {
+    const prog = getProgramData(selectedProgram);
+    const weeks = [...new Set(prog.videos?.map((v) => v.week) || [])].sort((a, b) => a - b);
+
+    return (
+      <div style={{ padding: 32, maxWidth: 1000 }}>
+        {playingVideo && (
+          <VideoPlayer url={playingVideo.url} title={playingVideo.title} onClose={() => setPlayingVideo(null)} />
+        )}
+        <button
+          onClick={() => setSelectedProgram(null)}
+          style={{ color: "#A0A0A0", background: "none", border: "none", cursor: "pointer", marginBottom: 24, fontSize: 13, display: "flex", alignItems: "center", gap: 6 }}
+        >
+          ← Retour aux programmes
+        </button>
+
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 24 }}>
+          <div>
+            <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 8 }}>
+              <span style={{ fontSize: 28 }}>{categoryIcons[prog.category] || "🥊"}</span>
+              <h1 style={{ fontSize: 32 }}>{prog.title}</h1>
+            </div>
+            {prog.description && (
+              <p style={{ color: "#A0A0A0", fontSize: 14, maxWidth: 600 }}>{prog.description}</p>
+            )}
+            <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
+              <span className="badge" style={{ background: `${levelColors[prog.level]}22`, color: levelColors[prog.level] }}>
+                {prog.level}
+              </span>
+              <span className="badge" style={{ background: "rgba(117,1,217,0.15)", color: "#7501D9" }}>
+                {prog.category}
+              </span>
+              <span className="badge" style={{ background: "rgba(255,255,255,0.08)", color: "#A0A0A0" }}>
+                {prog.duration} semaines
+              </span>
+              <span className="badge" style={{ background: "rgba(255,255,255,0.08)", color: "#A0A0A0" }}>
+                {prog.videos?.length || 0} vidéos
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {weeks.map((week) => (
+          <div key={week} style={{ marginBottom: 32 }}>
+            <h2 style={{ fontSize: 20, marginBottom: 16, color: "#7501D9" }}>
+              Semaine {week}
+            </h2>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))", gap: 12 }}>
+              {prog.videos
+                ?.filter((v) => v.week === week)
+                .sort((a, b) => a.order - b.order)
+                .map((v) => (
+                  <VideoCard key={v.id} video={v} onPlay={(url, title) => setPlayingVideo({ url, title })} />
+                ))}
+            </div>
+          </div>
+        ))}
+
+        {prog.videos?.length === 0 && (
+          <div style={{ textAlign: "center", padding: 40, color: "#A0A0A0" }}>
+            Aucune vidéo dans ce programme
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div style={{ padding: 32, maxWidth: 1100 }}>
+      {playingVideo && (
+        <VideoPlayer url={playingVideo.url} title={playingVideo.title} onClose={() => setPlayingVideo(null)} />
+      )}
+
+      {/* Assign modal */}
+      {showAssign && (
+        <div style={{
+          position: "fixed", inset: 0, background: "rgba(0,0,0,0.8)", zIndex: 200,
+          display: "flex", alignItems: "center", justifyContent: "center", padding: 24
+        }}>
+          <div className="card" style={{ width: 400, padding: 28 }}>
+            <h2 style={{ fontSize: 22, marginBottom: 20 }}>Assigner à un athlète</h2>
+            <select
+              value={assignClientId}
+              onChange={(e) => setAssignClientId(e.target.value)}
+              style={{ width: "100%", padding: "12px 14px", marginBottom: 16, fontSize: 14 }}
+            >
+              <option value="">Sélectionner un athlète...</option>
+              {clients.map((c) => (
+                <option key={c.id} value={c.id}>{c.name}</option>
+              ))}
+            </select>
+            <div style={{ display: "flex", gap: 10 }}>
+              <button className="btn-primary" style={{ flex: 1, padding: "10px 0" }}
+                onClick={() => assignProgram(showAssign)} disabled={!assignClientId}>
+                Assigner
+              </button>
+              <button className="btn-ghost" style={{ flex: 1, padding: "10px 0" }}
+                onClick={() => setShowAssign(null)}>
+                Annuler
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Create modal */}
+      {showCreate && (
+        <div style={{
+          position: "fixed", inset: 0, background: "rgba(0,0,0,0.85)", zIndex: 200,
+          overflowY: "auto", padding: "24px 16px", display: "flex", justifyContent: "center"
+        }}>
+          <div className="card" style={{ width: "100%", maxWidth: 680, padding: 32, alignSelf: "flex-start" }}>
+            <h2 style={{ fontSize: 26, marginBottom: 24 }}>Nouveau programme</h2>
+
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 16 }}>
+              <div style={{ gridColumn: "1 / -1" }}>
+                <label style={{ color: "#A0A0A0", fontSize: 12, display: "block", marginBottom: 6, textTransform: "uppercase" }}>Titre *</label>
+                <input value={newProgram.title} onChange={(e) => setNewProgram({ ...newProgram, title: e.target.value })}
+                  placeholder="Ex: Boxe technique débutant" style={{ width: "100%", padding: "12px 14px", fontSize: 14 }} />
+              </div>
+              <div style={{ gridColumn: "1 / -1" }}>
+                <label style={{ color: "#A0A0A0", fontSize: 12, display: "block", marginBottom: 6, textTransform: "uppercase" }}>Description</label>
+                <textarea value={newProgram.description} onChange={(e) => setNewProgram({ ...newProgram, description: e.target.value })}
+                  placeholder="Décrivez le programme..." rows={3}
+                  style={{ width: "100%", padding: "12px 14px", fontSize: 14, resize: "vertical" }} />
+              </div>
+              <div>
+                <label style={{ color: "#A0A0A0", fontSize: 12, display: "block", marginBottom: 6, textTransform: "uppercase" }}>Niveau</label>
+                <select value={newProgram.level} onChange={(e) => setNewProgram({ ...newProgram, level: e.target.value })}
+                  style={{ width: "100%", padding: "12px 14px", fontSize: 14 }}>
+                  <option value="beginner">Débutant</option>
+                  <option value="intermediate">Intermédiaire</option>
+                  <option value="advanced">Avancé</option>
+                </select>
+              </div>
+              <div>
+                <label style={{ color: "#A0A0A0", fontSize: 12, display: "block", marginBottom: 6, textTransform: "uppercase" }}>Catégorie</label>
+                <select value={newProgram.category} onChange={(e) => setNewProgram({ ...newProgram, category: e.target.value })}
+                  style={{ width: "100%", padding: "12px 14px", fontSize: 14 }}>
+                  <option value="technique">Technique</option>
+                  <option value="conditioning">Cardio / Conditioning</option>
+                  <option value="strength">Force</option>
+                  <option value="sparring">Sparring</option>
+                </select>
+              </div>
+              <div>
+                <label style={{ color: "#A0A0A0", fontSize: 12, display: "block", marginBottom: 6, textTransform: "uppercase" }}>Durée (semaines)</label>
+                <input type="number" min={1} max={52} value={newProgram.duration}
+                  onChange={(e) => setNewProgram({ ...newProgram, duration: parseInt(e.target.value) || 4 })}
+                  style={{ width: "100%", padding: "12px 14px", fontSize: 14 }} />
+              </div>
+            </div>
+
+            {/* Videos */}
+            <div style={{ marginTop: 8 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
+                <label style={{ color: "#A0A0A0", fontSize: 12, textTransform: "uppercase" }}>Vidéos</label>
+                <button onClick={addVideoField} style={{
+                  background: "rgba(117,1,217,0.15)", border: "1px solid rgba(117,1,217,0.3)",
+                  color: "#7501D9", padding: "4px 12px", borderRadius: 6, fontSize: 12, cursor: "pointer"
+                }}>+ Ajouter</button>
+              </div>
+              {newProgram.videos.map((v, i) => (
+                <div key={i} className="card" style={{ padding: 16, marginBottom: 12 }}>
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 60px 60px", gap: 10, marginBottom: 10 }}>
+                    <input value={v.title} onChange={(e) => {
+                      const vids = [...newProgram.videos];
+                      vids[i] = { ...vids[i], title: e.target.value };
+                      setNewProgram({ ...newProgram, videos: vids });
+                    }} placeholder="Titre de la vidéo" style={{ padding: "8px 10px", fontSize: 13 }} />
+                    <input value={v.url} onChange={(e) => {
+                      const vids = [...newProgram.videos];
+                      vids[i] = { ...vids[i], url: e.target.value };
+                      setNewProgram({ ...newProgram, videos: vids });
+                    }} placeholder="URL YouTube" style={{ padding: "8px 10px", fontSize: 13 }} />
+                    <input type="number" min={1} value={v.week} onChange={(e) => {
+                      const vids = [...newProgram.videos];
+                      vids[i] = { ...vids[i], week: parseInt(e.target.value) || 1 };
+                      setNewProgram({ ...newProgram, videos: vids });
+                    }} style={{ padding: "8px 10px", fontSize: 13 }} title="Semaine" />
+                    <input type="number" min={1} value={v.day} onChange={(e) => {
+                      const vids = [...newProgram.videos];
+                      vids[i] = { ...vids[i], day: parseInt(e.target.value) || 1 };
+                      setNewProgram({ ...newProgram, videos: vids });
+                    }} style={{ padding: "8px 10px", fontSize: 13 }} title="Jour" />
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div style={{ display: "flex", gap: 12, marginTop: 20 }}>
+              <button className="btn-primary" style={{ flex: 1, padding: "12px 0", fontSize: 14 }}
+                onClick={createProgram} disabled={!newProgram.title}>
+                Créer le programme
+              </button>
+              <button className="btn-ghost" style={{ flex: 1, padding: "12px 0", fontSize: 14 }}
+                onClick={() => setShowCreate(false)}>
+                Annuler
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Header */}
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 32 }}>
+        <div>
+          <h1 style={{ fontSize: 36, marginBottom: 4 }}>{isCoach ? "Mes Programmes" : "Mes Programmes"}</h1>
+          <p style={{ color: "#A0A0A0", fontSize: 14 }}>
+            {programs.length} programme{programs.length !== 1 ? "s" : ""}
+          </p>
+        </div>
+        {isCoach && (
+          <button className="btn-primary" style={{ padding: "10px 20px", fontSize: 14 }}
+            onClick={() => setShowCreate(true)}>
+            + Nouveau programme
+          </button>
+        )}
+      </div>
+
+      {programs.length === 0 ? (
+        <div style={{ textAlign: "center", padding: "80px 0", color: "#A0A0A0" }}>
+          <div style={{ fontSize: 48, marginBottom: 16 }}>📋</div>
+          <p style={{ fontSize: 16, marginBottom: 8 }}>Aucun programme pour l&apos;instant</p>
+          {isCoach && (
+            <button className="btn-primary" style={{ padding: "10px 24px", marginTop: 16 }}
+              onClick={() => setShowCreate(true)}>
+              Créer votre premier programme
+            </button>
+          )}
+        </div>
+      ) : (
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 20 }}>
+          {programs.map((p) => {
+            const prog = getProgramData(p);
+            return (
+              <div
+                key={p.id}
+                className="card card-hover"
+                style={{ cursor: "pointer", overflow: "hidden" }}
+                onClick={() => setSelectedProgram(p)}
+              >
+                {/* Cover */}
+                <div style={{
+                  height: 120, background: "linear-gradient(135deg, rgba(117,1,217,0.3), rgba(117,1,217,0.1))",
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                  fontSize: 48
+                }}>
+                  {categoryIcons[prog.category] || "🥊"}
+                </div>
+                <div style={{ padding: 20 }}>
+                  <div style={{ display: "flex", gap: 6, marginBottom: 10 }}>
+                    <span className="badge" style={{ background: `${levelColors[prog.level]}22`, color: levelColors[prog.level] }}>
+                      {prog.level}
+                    </span>
+                    <span className="badge" style={{ background: "rgba(117,1,217,0.15)", color: "#7501D9" }}>
+                      {prog.category}
+                    </span>
+                  </div>
+                  <h3 style={{ fontSize: 18, marginBottom: 8, color: "white" }}>{prog.title}</h3>
+                  {prog.description && (
+                    <p style={{
+                      color: "#A0A0A0", fontSize: 13, marginBottom: 12,
+                      display: "-webkit-box", WebkitLineClamp: 2,
+                      WebkitBoxOrient: "vertical", overflow: "hidden"
+                    }}>
+                      {prog.description}
+                    </p>
+                  )}
+                  <div style={{ display: "flex", gap: 16, color: "#A0A0A0", fontSize: 12 }}>
+                    <span>📹 {prog._count?.videos || prog.videos?.length || 0} vidéos</span>
+                    <span>📅 {prog.duration}sem</span>
+                    {isCoach && prog._count && (
+                      <span>👥 {prog._count.assignments} athlètes</span>
+                    )}
+                  </div>
+                  {isCoach && (
+                    <button
+                      className="btn-ghost"
+                      style={{ width: "100%", marginTop: 14, padding: "8px 0", fontSize: 13 }}
+                      onClick={(e) => { e.stopPropagation(); setShowAssign(prog.id); }}
+                    >
+                      Assigner à un athlète
+                    </button>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}

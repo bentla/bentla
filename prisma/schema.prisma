@@ -1,0 +1,122 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  password  String
+  role      String   @default("client")
+  avatar    String?
+  weight    Float?
+  height    Float?
+  age       Int?
+  bio       String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  clients          ClientCoach[]       @relation("CoachRelation")
+  programs         Program[]           @relation("ProgramCreator")
+  sentMessages     Message[]           @relation("SentMessages")
+  coaches          ClientCoach[]       @relation("ClientRelation")
+  assignedPrograms ProgramAssignment[]
+  receivedMessages Message[]           @relation("ReceivedMessages")
+  progress         Progress[]
+  sessions         Session[]
+}
+
+model ClientCoach {
+  id       String   @id @default(cuid())
+  coach    User     @relation("CoachRelation", fields: [coachId], references: [id])
+  coachId  String
+  client   User     @relation("ClientRelation", fields: [clientId], references: [id])
+  clientId String
+  status   String   @default("active")
+  joinedAt DateTime @default(now())
+
+  @@unique([coachId, clientId])
+}
+
+model Program {
+  id          String              @id @default(cuid())
+  title       String
+  description String?
+  level       String              @default("beginner")
+  category    String              @default("technique")
+  duration    Int
+  coverImage  String?
+  coach       User                @relation("ProgramCreator", fields: [coachId], references: [id])
+  coachId     String
+  videos      Video[]
+  assignments ProgramAssignment[]
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+}
+
+model Video {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  url         String
+  thumbnail   String?
+  duration    Int?
+  week        Int      @default(1)
+  day         Int      @default(1)
+  order       Int      @default(0)
+  program     Program  @relation(fields: [programId], references: [id], onDelete: Cascade)
+  programId   String
+  createdAt   DateTime @default(now())
+}
+
+model ProgramAssignment {
+  id          String    @id @default(cuid())
+  program     Program   @relation(fields: [programId], references: [id])
+  programId   String
+  client      User      @relation(fields: [clientId], references: [id])
+  clientId    String
+  startDate   DateTime  @default(now())
+  endDate     DateTime?
+  status      String    @default("active")
+  currentWeek Int       @default(1)
+  createdAt   DateTime  @default(now())
+
+  @@unique([programId, clientId])
+}
+
+model Message {
+  id         String   @id @default(cuid())
+  content    String
+  sender     User     @relation("SentMessages", fields: [senderId], references: [id])
+  senderId   String
+  receiver   User     @relation("ReceivedMessages", fields: [receiverId], references: [id])
+  receiverId String
+  read       Boolean  @default(false)
+  createdAt  DateTime @default(now())
+}
+
+model Progress {
+  id     String   @id @default(cuid())
+  user   User     @relation(fields: [userId], references: [id])
+  userId String
+  weight Float?
+  note   String?
+  date   DateTime @default(now())
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String
+  title     String
+  date      DateTime
+  duration  Int?
+  type      String   @default("training")
+  status    String   @default("scheduled")
+  notes     String?
+  createdAt DateTime @default(now())
+}
