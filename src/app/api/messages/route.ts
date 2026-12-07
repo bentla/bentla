@@ -77,10 +77,10 @@ export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-  const { receiverId, content } = await req.json();
+  const { receiverId, content, videoUrl } = await req.json();
 
   const message = await prisma.message.create({
-    data: { senderId: session.user.id, receiverId, content },
+    data: { senderId: session.user.id, receiverId, content, videoUrl: videoUrl || null },
     include: { sender: { select: { id: true, name: true, avatar: true } } },
   });
 

@@ -91,6 +91,7 @@ model ProgramAssignment {
 model Message {
   id         String   @id @default(cuid())
   content    String
+  videoUrl   String?
   sender     User     @relation("SentMessages", fields: [senderId], references: [id])
   senderId   String
   receiver   User     @relation("ReceivedMessages", fields: [receiverId], references: [id])

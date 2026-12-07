@@ -44,7 +44,7 @@ const categoryIcons: Record<string, string> = {
   sparring: "⚔️",
 };
 
-function VideoCard({ video, onPlay }: { video: Video; onPlay: (url: string, title: string) => void }) {
+function VideoCard({ video, onPlay }: { video: Video; onPlay: (video: Video) => void }) {
   const getYouTubeId = (url: string) => {
     const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([a-zA-Z0-9_-]{11})/);
     return match ? match[1] : null;
@@ -57,7 +57,7 @@ function VideoCard({ video, onPlay }: { video: Video; onPlay: (url: string, titl
     <div
       className="card card-hover"
       style={{ cursor: "pointer", overflow: "hidden" }}
-      onClick={() => onPlay(video.url, video.title)}
+      onClick={() => onPlay(video)}
     >
       <div style={{
         height: 100, background: "#111",
@@ -84,16 +84,25 @@ function VideoCard({ video, onPlay }: { video: Video; onPlay: (url: string, titl
         <div style={{ color: "white", fontSize: 12, fontWeight: 500, marginBottom: 4, lineHeight: 1.3 }}>
           {video.title}
         </div>
-        <div style={{ color: "#A0A0A0", fontSize: 11 }}>
+        <div style={{ color: "#A0A0A0", fontSize: 11, marginBottom: video.description ? 6 : 0 }}>
           S{video.week} · J{video.day}
           {video.duration ? ` · ${Math.floor(video.duration / 60)}min` : ""}
         </div>
+        {video.description && (
+          <div style={{
+            color: "#777", fontSize: 10, lineHeight: 1.4,
+            display: "-webkit-box", WebkitLineClamp: 2,
+            WebkitBoxOrient: "vertical", overflow: "hidden"
+          }}>
+            {video.description}
+          </div>
+        )}
       </div>
     </div>
   );
 }
 
-function VideoPlayer({ url, title, onClose }: { url: string; title: string; onClose: () => void }) {
+function VideoPlayer({ video, onClose }: { video: Video; onClose: () => void }) {
   const getEmbedUrl = (url: string) => {
     const ytMatch = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([a-zA-Z0-9_-]{11})/);
     if (ytMatch) return `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1`;
@@ -102,29 +111,52 @@ function VideoPlayer({ url, title, onClose }: { url: string; title: string; onCl
 
   return (
     <div style={{
-      position: "fixed", inset: 0, background: "rgba(0,0,0,0.9)",
+      position: "fixed", inset: 0, background: "rgba(0,0,0,0.92)",
       zIndex: 1000, display: "flex", flexDirection: "column",
-      alignItems: "center", justifyContent: "center", padding: 24
+      alignItems: "center", justifyContent: "center", padding: 24,
+      overflowY: "auto"
     }}>
       <div style={{ width: "100%", maxWidth: 900 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-          <h2 style={{ fontSize: 20, color: "white" }}>{title}</h2>
+          <div>
+            <h2 style={{ fontSize: 20, color: "white", marginBottom: 4 }}>{video.title}</h2>
+            <div style={{ color: "#7501D9", fontSize: 11, textTransform: "uppercase", letterSpacing: "0.06em" }}>
+              Semaine {video.week} · Jour {video.day}
+              {video.duration ? ` · ${Math.floor(video.duration / 60)}min` : ""}
+            </div>
+          </div>
           <button
             onClick={onClose}
             style={{
               background: "rgba(255,255,255,0.1)", border: "none",
               color: "white", width: 36, height: 36, borderRadius: 8,
-              cursor: "pointer", fontSize: 18
+              cursor: "pointer", fontSize: 18, flexShrink: 0
             }}
           >✕</button>
         </div>
         <div style={{ position: "relative", paddingBottom: "56.25%", height: 0 }}>
           <iframe
-            src={getEmbedUrl(url)}
+            src={getEmbedUrl(video.url)}
             style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", borderRadius: 12, border: "none" }}
             allowFullScreen
           />
         </div>
+        {video.description && (
+          <div style={{
+            marginTop: 20,
+            padding: "20px 24px",
+            background: "rgba(255,255,255,0.05)",
+            borderRadius: 12,
+            border: "1px solid rgba(255,255,255,0.08)"
+          }}>
+            <div style={{ color: "#7501D9", fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10 }}>
+              Description de l&apos;exercice
+            </div>
+            <p style={{ color: "#D0D0D0", fontSize: 14, lineHeight: 1.7, whiteSpace: "pre-wrap", margin: 0 }}>
+              {video.description}
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -135,7 +167,7 @@ export function ProgramsView() {
   const [programs, setPrograms] = useState<Program[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedProgram, setSelectedProgram] = useState<Program | null>(null);
-  const [playingVideo, setPlayingVideo] = useState<{ url: string; title: string } | null>(null);
+  const [playingVideo, setPlayingVideo] = useState<Video | null>(null);
   const [showCreate, setShowCreate] = useState(false);
   const [clients, setClients] = useState<Array<{ id: string; name: string }>>([]);
   const [showAssign, setShowAssign] = useState<string | null>(null);
@@ -200,7 +232,7 @@ export function ProgramsView() {
     return (
       <div style={{ padding: 32, maxWidth: 1000 }}>
         {playingVideo && (
-          <VideoPlayer url={playingVideo.url} title={playingVideo.title} onClose={() => setPlayingVideo(null)} />
+          <VideoPlayer video={playingVideo} onClose={() => setPlayingVideo(null)} />
         )}
         <button
           onClick={() => setSelectedProgram(null)}
@@ -245,7 +277,7 @@ export function ProgramsView() {
                 ?.filter((v) => v.week === week)
                 .sort((a, b) => a.order - b.order)
                 .map((v) => (
-                  <VideoCard key={v.id} video={v} onPlay={(url, title) => setPlayingVideo({ url, title })} />
+                  <VideoCard key={v.id} video={v} onPlay={(video) => setPlayingVideo(video)} />
                 ))}
             </div>
           </div>
@@ -263,7 +295,7 @@ export function ProgramsView() {
   return (
     <div style={{ padding: 32, maxWidth: 1100 }}>
       {playingVideo && (
-        <VideoPlayer url={playingVideo.url} title={playingVideo.title} onClose={() => setPlayingVideo(null)} />
+        <VideoPlayer video={playingVideo} onClose={() => setPlayingVideo(null)} />
       )}
 
       {/* Assign modal */}
@@ -367,7 +399,7 @@ export function ProgramsView() {
                       const vids = [...newProgram.videos];
                       vids[i] = { ...vids[i], url: e.target.value };
                       setNewProgram({ ...newProgram, videos: vids });
-                    }} placeholder="URL YouTube" style={{ padding: "8px 10px", fontSize: 13 }} />
+                    }} placeholder="URL YouTube (répertorié ou non)" style={{ padding: "8px 10px", fontSize: 13 }} />
                     <input type="number" min={1} value={v.week} onChange={(e) => {
                       const vids = [...newProgram.videos];
                       vids[i] = { ...vids[i], week: parseInt(e.target.value) || 1 };
@@ -379,6 +411,17 @@ export function ProgramsView() {
                       setNewProgram({ ...newProgram, videos: vids });
                     }} style={{ padding: "8px 10px", fontSize: 13 }} title="Jour" />
                   </div>
+                  <textarea
+                    value={v.description || ""}
+                    onChange={(e) => {
+                      const vids = [...newProgram.videos];
+                      vids[i] = { ...vids[i], description: e.target.value };
+                      setNewProgram({ ...newProgram, videos: vids });
+                    }}
+                    placeholder="Description de l'exercice (consignes, points techniques, répétitions...)"
+                    rows={2}
+                    style={{ width: "100%", padding: "8px 10px", fontSize: 12, resize: "vertical", color: "#D0D0D0" }}
+                  />
                 </div>
               ))}
             </div>

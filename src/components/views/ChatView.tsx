@@ -6,6 +6,7 @@ import { useSession } from "next-auth/react";
 interface Message {
   id: string;
   content: string;
+  videoUrl?: string | null;
   senderId: string;
   createdAt: string;
   sender: { id: string; name: string; avatar: string | null };
@@ -35,6 +36,35 @@ function Avatar({ name, size = 36, color = "#7501D9" }: { name: string; size?: n
   );
 }
 
+function VideoMessage({ url }: { url: string }) {
+  const isYouTube = /youtu\.?be/.test(url);
+
+  if (isYouTube) {
+    const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([a-zA-Z0-9_-]{11})/);
+    const ytId = match?.[1];
+    if (!ytId) return null;
+    return (
+      <div style={{ marginTop: 8, borderRadius: 10, overflow: "hidden", maxWidth: 320 }}>
+        <iframe
+          src={`https://www.youtube.com/embed/${ytId}`}
+          style={{ width: "100%", height: 180, border: "none", display: "block" }}
+          allowFullScreen
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div style={{ marginTop: 8, borderRadius: 10, overflow: "hidden", maxWidth: 320 }}>
+      <video
+        src={url}
+        controls
+        style={{ width: "100%", maxHeight: 240, display: "block", background: "#000", borderRadius: 10 }}
+      />
+    </div>
+  );
+}
+
 export function ChatView({ targetUserId }: ChatViewProps) {
   const { data: session } = useSession();
   const [conversations, setConversations] = useState<Conversation[]>([]);
@@ -47,8 +77,11 @@ export function ChatView({ targetUserId }: ChatViewProps) {
   const [showAddContact, setShowAddContact] = useState(false);
   const [contactEmail, setContactEmail] = useState("");
   const [contactError, setContactError] = useState("");
+  const [uploadingVideo, setUploadingVideo] = useState(false);
+  const [pendingVideo, setPendingVideo] = useState<{ file: File; localUrl: string } | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const isCoach = session?.user?.role === "coach";
 
   async function loadConversations() {
@@ -58,9 +91,7 @@ export function ChatView({ targetUserId }: ChatViewProps) {
         const data = await res.json();
         setConversations(Array.isArray(data) ? data : []);
       }
-    } catch {
-      // ignore
-    }
+    } catch { /* ignore */ }
     setLoadingConvs(false);
   }
 
@@ -72,20 +103,14 @@ export function ChatView({ targetUserId }: ChatViewProps) {
         const data = await res.json();
         setMessages(Array.isArray(data) ? data : []);
       }
-    } catch {
-      // ignore
-    }
+    } catch { /* ignore */ }
     setLoadingMsgs(false);
   }
 
-  useEffect(() => {
-    loadConversations();
-  }, []);
+  useEffect(() => { loadConversations(); }, []);
 
   useEffect(() => {
-    if (targetUserId) {
-      setSelectedUserId(targetUserId);
-    }
+    if (targetUserId) setSelectedUserId(targetUserId);
   }, [targetUserId]);
 
   useEffect(() => {
@@ -94,33 +119,67 @@ export function ChatView({ targetUserId }: ChatViewProps) {
       if (pollRef.current) clearInterval(pollRef.current);
       pollRef.current = setInterval(() => loadMessages(selectedUserId), 5000);
     }
-    return () => {
-      if (pollRef.current) clearInterval(pollRef.current);
-    };
+    return () => { if (pollRef.current) clearInterval(pollRef.current); };
   }, [selectedUserId]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
+  function handleFileSelect(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const localUrl = URL.createObjectURL(file);
+    setPendingVideo({ file, localUrl });
+    e.target.value = "";
+  }
+
+  function removePendingVideo() {
+    if (pendingVideo) URL.revokeObjectURL(pendingVideo.localUrl);
+    setPendingVideo(null);
+  }
+
   async function sendMessage() {
-    if (!newMessage.trim() || !selectedUserId || sending) return;
+    if ((!newMessage.trim() && !pendingVideo) || !selectedUserId || sending) return;
     setSending(true);
+
+    let videoUrl: string | null = null;
+
+    if (pendingVideo) {
+      setUploadingVideo(true);
+      const fd = new FormData();
+      fd.append("file", pendingVideo.file);
+      const uploadRes = await fetch("/api/upload", { method: "POST", body: fd });
+      setUploadingVideo(false);
+      if (uploadRes.ok) {
+        const data = await uploadRes.json();
+        videoUrl = data.url;
+      } else {
+        const err = await uploadRes.json();
+        alert(err.error || "Erreur upload");
+        setSending(false);
+        return;
+      }
+    }
+
     try {
       const res = await fetch("/api/messages", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ receiverId: selectedUserId, content: newMessage }),
+        body: JSON.stringify({
+          receiverId: selectedUserId,
+          content: newMessage || (videoUrl ? "📹 Vidéo" : ""),
+          videoUrl,
+        }),
       });
       if (res.ok) {
         const msg = await res.json();
         setMessages([...messages, msg]);
         setNewMessage("");
+        removePendingVideo();
         loadConversations();
       }
-    } catch {
-      // ignore
-    }
+    } catch { /* ignore */ }
     setSending(false);
   }
 
@@ -315,7 +374,8 @@ export function ChatView({ targetUserId }: ChatViewProps) {
                             fontSize: 14, lineHeight: 1.5,
                             boxShadow: isMe ? "0 2px 12px rgba(117,1,217,0.3)" : "none"
                           }}>
-                            {msg.content}
+                            {msg.content !== "📹 Vidéo" && msg.content}
+                            {msg.videoUrl && <VideoMessage url={msg.videoUrl} />}
                           </div>
                           <div style={{ color: "#444", fontSize: 10, marginTop: 3, textAlign: isMe ? "right" : "left" }}>
                             {new Date(msg.createdAt).toLocaleTimeString("fr", { hour: "2-digit", minute: "2-digit" })}
@@ -329,27 +389,75 @@ export function ChatView({ targetUserId }: ChatViewProps) {
                 <div ref={bottomRef} />
               </div>
 
+              {/* Pending video preview */}
+              {pendingVideo && (
+                <div style={{
+                  margin: "0 24px 0",
+                  padding: "10px 14px",
+                  background: "rgba(117,1,217,0.1)",
+                  border: "1px solid rgba(117,1,217,0.3)",
+                  borderRadius: 10,
+                  display: "flex", alignItems: "center", gap: 12
+                }}>
+                  <video
+                    src={pendingVideo.localUrl}
+                    style={{ width: 80, height: 56, objectFit: "cover", borderRadius: 6, background: "#000" }}
+                  />
+                  <div style={{ flex: 1 }}>
+                    <div style={{ color: "white", fontSize: 12, marginBottom: 2 }}>{pendingVideo.file.name}</div>
+                    <div style={{ color: "#A0A0A0", fontSize: 11 }}>
+                      {(pendingVideo.file.size / (1024 * 1024)).toFixed(1)} MB
+                    </div>
+                  </div>
+                  <button
+                    onClick={removePendingVideo}
+                    style={{ background: "none", border: "none", color: "#555", cursor: "pointer", fontSize: 18, padding: 4 }}
+                  >✕</button>
+                </div>
+              )}
+
               {/* Input */}
               <div style={{
-                padding: "16px 24px",
+                padding: "12px 24px 16px",
                 borderTop: "1px solid rgba(255,255,255,0.06)",
                 background: "#111111",
-                display: "flex", gap: 10
+                display: "flex", gap: 10, alignItems: "flex-end"
               }}>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="video/*"
+                  style={{ display: "none" }}
+                  onChange={handleFileSelect}
+                />
+                <button
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={sending || !!pendingVideo}
+                  title="Envoyer une vidéo"
+                  style={{
+                    width: 42, height: 42, borderRadius: 10, flexShrink: 0,
+                    background: pendingVideo ? "rgba(117,1,217,0.3)" : "rgba(255,255,255,0.06)",
+                    border: "1px solid rgba(255,255,255,0.1)",
+                    color: pendingVideo ? "#7501D9" : "#A0A0A0",
+                    cursor: pendingVideo ? "default" : "pointer",
+                    fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center",
+                    transition: "all 0.15s"
+                  }}
+                >📹</button>
                 <input
                   value={newMessage}
                   onChange={(e) => setNewMessage(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && sendMessage()}
-                  placeholder="Écrire un message..."
+                  placeholder={pendingVideo ? "Ajouter un commentaire..." : "Écrire un message..."}
                   style={{ flex: 1, padding: "12px 16px", fontSize: 14, borderRadius: 10 }}
                 />
                 <button
                   onClick={sendMessage}
-                  disabled={!newMessage.trim() || sending}
+                  disabled={(!newMessage.trim() && !pendingVideo) || sending}
                   className="btn-primary"
-                  style={{ padding: "10px 20px", fontSize: 14, borderRadius: 10 }}
+                  style={{ padding: "10px 20px", fontSize: 14, borderRadius: 10, flexShrink: 0, height: 42 }}
                 >
-                  Envoyer
+                  {uploadingVideo ? "Upload..." : sending ? "..." : "Envoyer"}
                 </button>
               </div>
             </>
