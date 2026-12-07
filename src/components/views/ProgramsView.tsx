@@ -102,6 +102,99 @@ function VideoCard({ video, onPlay }: { video: Video; onPlay: (video: Video) => 
   );
 }
 
+function WorkoutTimer({ defaultSeconds = 180 }: { defaultSeconds?: number }) {
+  const [seconds, setSeconds] = useState(defaultSeconds);
+  const [running, setRunning] = useState(false);
+  const [inputSec, setInputSec] = useState(defaultSeconds);
+
+  useEffect(() => {
+    if (!running) return;
+    if (seconds <= 0) { setRunning(false); return; }
+    const id = setInterval(() => setSeconds((s) => s - 1), 1000);
+    return () => clearInterval(id);
+  }, [running, seconds]);
+
+  const reset = () => { setRunning(false); setSeconds(inputSec); };
+  const mins = Math.floor(seconds / 60);
+  const secs = seconds % 60;
+  const pct = inputSec > 0 ? (seconds / inputSec) * 100 : 0;
+  const urgent = seconds <= 10 && seconds > 0;
+  const done = seconds === 0;
+
+  return (
+    <div style={{
+      marginTop: 20, padding: "20px 24px",
+      background: "rgba(255,255,255,0.04)",
+      borderRadius: 12, border: `1px solid ${done ? "rgba(255,68,68,0.3)" : urgent ? "rgba(255,140,0,0.3)" : "rgba(117,1,217,0.2)"}`
+    }}>
+      <div style={{ color: "#7501D9", fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 14 }}>
+        ⏱ Timer de séance
+      </div>
+
+      {/* Progress bar */}
+      <div style={{ background: "rgba(255,255,255,0.08)", borderRadius: 4, height: 4, marginBottom: 16, overflow: "hidden" }}>
+        <div style={{
+          height: "100%", borderRadius: 4, transition: "width 1s linear, background 0.3s",
+          width: `${pct}%`,
+          background: done ? "#FF4444" : urgent ? "#FF8C00" : "#7501D9"
+        }} />
+      </div>
+
+      <div style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap" }}>
+        {/* Time display */}
+        <div style={{
+          fontFamily: "monospace", fontSize: 42, fontWeight: 700,
+          color: done ? "#FF4444" : urgent ? "#FF8C00" : "white",
+          letterSpacing: "0.04em", minWidth: 110,
+          transition: "color 0.3s"
+        }}>
+          {String(mins).padStart(2, "0")}:{String(secs).padStart(2, "0")}
+        </div>
+
+        {/* Controls */}
+        <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+          <button
+            onClick={() => { if (done) { setSeconds(inputSec); } setRunning((r) => !r); }}
+            style={{
+              background: running ? "rgba(255,68,68,0.15)" : "rgba(117,1,217,0.2)",
+              border: `1px solid ${running ? "rgba(255,68,68,0.4)" : "rgba(117,1,217,0.4)"}`,
+              color: running ? "#FF4444" : "#7501D9",
+              padding: "8px 20px", borderRadius: 8, cursor: "pointer", fontSize: 13, fontWeight: 600
+            }}
+          >
+            {running ? "⏸ Pause" : done ? "↺ Restart" : "▶ Start"}
+          </button>
+          <button
+            onClick={reset}
+            style={{
+              background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)",
+              color: "#A0A0A0", padding: "8px 14px", borderRadius: 8, cursor: "pointer", fontSize: 13
+            }}
+          >
+            Reset
+          </button>
+        </div>
+
+        {/* Duration picker */}
+        <div style={{ display: "flex", gap: 6, alignItems: "center", marginLeft: "auto" }}>
+          {[60, 120, 180, 300].map((s) => (
+            <button key={s} onClick={() => { setInputSec(s); setSeconds(s); setRunning(false); }}
+              style={{
+                background: inputSec === s ? "rgba(117,1,217,0.2)" : "rgba(255,255,255,0.05)",
+                border: `1px solid ${inputSec === s ? "rgba(117,1,217,0.4)" : "rgba(255,255,255,0.08)"}`,
+                color: inputSec === s ? "#7501D9" : "#666",
+                padding: "4px 10px", borderRadius: 6, cursor: "pointer", fontSize: 11
+              }}
+            >
+              {s < 60 ? `${s}s` : `${s / 60}min`}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function VideoPlayer({ video, onClose }: { video: Video; onClose: () => void }) {
   const getEmbedUrl = (url: string) => {
     const ytMatch = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([a-zA-Z0-9_-]{11})/);
@@ -157,6 +250,7 @@ function VideoPlayer({ video, onClose }: { video: Video; onClose: () => void }) 
             </p>
           </div>
         )}
+        <WorkoutTimer defaultSeconds={video.duration || 180} />
       </div>
     </div>
   );

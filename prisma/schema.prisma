@@ -28,6 +28,8 @@ model User {
   receivedMessages Message[]           @relation("ReceivedMessages")
   progress         Progress[]
   sessions         Session[]
+  forumPosts       ForumPost[]         @relation("ForumPostAuthor")
+  forumReplies     ForumReply[]        @relation("ForumReplyAuthor")
 }
 
 model ClientCoach {
@@ -120,4 +122,25 @@ model Session {
   status    String   @default("scheduled")
   notes     String?
   createdAt DateTime @default(now())
+}
+
+model ForumPost {
+  id        String       @id @default(cuid())
+  title     String
+  content   String
+  author    User         @relation("ForumPostAuthor", fields: [authorId], references: [id])
+  authorId  String
+  replies   ForumReply[]
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+}
+
+model ForumReply {
+  id        String    @id @default(cuid())
+  content   String
+  author    User      @relation("ForumReplyAuthor", fields: [authorId], references: [id])
+  authorId  String
+  post      ForumPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  postId    String
+  createdAt DateTime  @default(now())
 }

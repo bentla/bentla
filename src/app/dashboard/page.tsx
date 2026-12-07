@@ -9,8 +9,9 @@ import { ProgramsView } from "@/components/views/ProgramsView";
 import { SessionView } from "@/components/views/SessionView";
 import { ChatView } from "@/components/views/ChatView";
 import { ProfileView } from "@/components/views/ProfileView";
+import { ForumView } from "@/components/views/ForumView";
 
-type View = "dashboard" | "programs" | "session" | "chat" | "profile";
+type View = "dashboard" | "programs" | "session" | "chat" | "profile" | "forum";
 
 export default function DashboardPage() {
   const { data: session, status } = useSession();
@@ -107,6 +108,7 @@ export default function DashboardPage() {
         {activeView === "programs" && <ProgramsView />}
         {activeView === "session" && <SessionView />}
         {activeView === "chat" && <ChatView targetUserId={chatTargetId} />}
+        {activeView === "forum" && <ForumView />}
         {activeView === "profile" && <ProfileView />}
       </main>
     </div>

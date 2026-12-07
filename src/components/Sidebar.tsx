@@ -2,7 +2,7 @@
 
 import { useSession, signOut } from "next-auth/react";
 
-type View = "dashboard" | "programs" | "session" | "chat" | "profile";
+type View = "dashboard" | "programs" | "session" | "chat" | "profile" | "forum";
 
 interface SidebarProps {
   activeView: View;
@@ -17,6 +17,7 @@ const navItems = [
   { id: "programs" as View, icon: "▶", label: "Programmes" },
   { id: "session" as View, icon: "⏱", label: "Séance" },
   { id: "chat" as View, icon: "💬", label: "Chat" },
+  { id: "forum" as View, icon: "🗣", label: "Forum" },
   { id: "profile" as View, icon: "◯", label: "Profil" },
 ];
 
