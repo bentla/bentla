@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useSession } from "next-auth/react";
+import { Video, Send, X } from "lucide-react";
 
 interface Message {
   id: string;
@@ -411,8 +412,8 @@ export function ChatView({ targetUserId }: ChatViewProps) {
                   </div>
                   <button
                     onClick={removePendingVideo}
-                    style={{ background: "none", border: "none", color: "#555", cursor: "pointer", fontSize: 18, padding: 4 }}
-                  >✕</button>
+                    style={{ background: "none", border: "none", color: "#555", cursor: "pointer", padding: 4, display: "flex" }}
+                  ><X size={16} /></button>
                 </div>
               )}
 
@@ -443,7 +444,7 @@ export function ChatView({ targetUserId }: ChatViewProps) {
                     fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center",
                     transition: "all 0.15s"
                   }}
-                >📹</button>
+                ><Video size={17} strokeWidth={1.8} /></button>
                 <input
                   value={newMessage}
                   onChange={(e) => setNewMessage(e.target.value)}

@@ -63,11 +63,16 @@ export default function DashboardPage() {
         <div style={{ textAlign: "center" }}>
           <div style={{
             width: 48, height: 48, borderRadius: 12,
-            background: "#7501D9", fontSize: 24,
+            background: "#7501D9",
             display: "flex", alignItems: "center", justifyContent: "center",
             margin: "0 auto 16px",
             boxShadow: "0 0 30px rgba(117, 1, 217, 0.5)"
-          }}>🥊</div>
+          }}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M14.5 2a4.5 4.5 0 0 1 4.5 4.5v1a4.5 4.5 0 0 1-4.5 4.5h-1L9 16.5V12H7.5A4.5 4.5 0 0 1 3 7.5v-1A4.5 4.5 0 0 1 7.5 2h7Z"/>
+              <path d="M9 12v4.5a2 2 0 0 0 2 2h2l2 3v-3h1a2 2 0 0 0 2-2v-1"/>
+            </svg>
+          </div>
           <div style={{ color: "#A0A0A0", fontSize: 13 }}>Chargement...</div>
         </div>
       </div>

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
+import { ChevronLeft, MessageCircle, Plus } from "lucide-react";
 
 interface Author {
   id: string;
@@ -129,7 +130,7 @@ export function ForumView() {
           onClick={() => setSelectedPost(null)}
           style={{ color: "#A0A0A0", background: "none", border: "none", cursor: "pointer", marginBottom: 24, fontSize: 13, display: "flex", alignItems: "center", gap: 6 }}
         >
-          ← Retour au forum
+          <ChevronLeft size={16} /> Retour au forum
         </button>
 
         {/* Post */}
@@ -270,7 +271,7 @@ export function ForumView() {
       {/* Posts list */}
       {posts.length === 0 ? (
         <div style={{ textAlign: "center", padding: "80px 0", color: "#A0A0A0" }}>
-          <div style={{ fontSize: 48, marginBottom: 16 }}>💬</div>
+          <div style={{ marginBottom: 16, opacity: 0.25 }}><MessageCircle size={48} color="white" strokeWidth={1} /></div>
           <p style={{ fontSize: 16, marginBottom: 8 }}>Aucun sujet pour l&apos;instant</p>
           <p style={{ fontSize: 14, marginBottom: 24 }}>Soyez le premier à lancer une discussion !</p>
           <button className="btn-primary" style={{ padding: "10px 24px" }} onClick={() => setShowNew(true)}>
@@ -312,7 +313,7 @@ export function ForumView() {
                     </span>
                     <span>{timeAgo(post.createdAt)}</span>
                     <span style={{ marginLeft: "auto", color: "#A0A0A0" }}>
-                      💬 {post._count?.replies || 0}
+                      <MessageCircle size={13} strokeWidth={1.8} style={{ display: "inline", verticalAlign: "middle" }} /> {post._count?.replies || 0}
                     </span>
                   </div>
                 </div>

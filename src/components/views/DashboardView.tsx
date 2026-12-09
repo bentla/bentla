@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
+import { Users, PlayCircle, MessageSquare, Clock } from "lucide-react";
 
 type View = "dashboard" | "programs" | "session" | "chat" | "profile";
 
@@ -23,17 +24,19 @@ interface ClientDashboard {
   progress: Array<{ id: string; weight: number | null; date: string }>;
 }
 
-function StatCard({ value, label, icon, color }: { value: number | string; label: string; icon: string; color?: string }) {
+type IconComponent = React.ComponentType<{ size?: number; color?: string; strokeWidth?: number }>;
+
+function StatCard({ value, label, Icon, color }: { value: number | string; label: string; Icon: IconComponent; color?: string }) {
+  const c = color || "#7501D9";
   return (
     <div className="card card-hover" style={{ padding: 20 }}>
       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 12 }}>
         <div style={{
           width: 40, height: 40, borderRadius: 10,
-          background: color ? `${color}22` : "rgba(117, 1, 217, 0.15)",
+          background: `${c}22`,
           display: "flex", alignItems: "center", justifyContent: "center",
-          fontSize: 18
         }}>
-          {icon}
+          <Icon size={18} color={c} strokeWidth={1.8} />
         </div>
       </div>
       <div style={{
@@ -122,7 +125,7 @@ export function DashboardView({ onNavigate, onOpenChat }: DashboardViewProps) {
       {/* Header */}
       <div style={{ marginBottom: 32 }}>
         <h1 style={{ fontSize: 36, marginBottom: 6 }}>
-          Bonjour, {session?.user?.name?.split(" ")[0]} 👊
+          Bonjour, {session?.user?.name?.split(" ")[0]}
         </h1>
         <p style={{ color: "#A0A0A0", fontSize: 14 }}>
           {new Date().toLocaleDateString("fr", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
@@ -134,9 +137,9 @@ export function DashboardView({ onNavigate, onOpenChat }: DashboardViewProps) {
         <>
           {/* Stats */}
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: 16, marginBottom: 32 }}>
-            <StatCard value={coachData.stats.clientCount} label="Athlètes actifs" icon="🥊" />
-            <StatCard value={coachData.stats.programCount} label="Programmes" icon="▶" color="#22D15E" />
-            <StatCard value={coachData.stats.messageCount} label="Messages non lus" icon="💬" color="#FF8C00" />
+            <StatCard value={coachData.stats.clientCount} label="Athlètes actifs" Icon={Users} />
+            <StatCard value={coachData.stats.programCount} label="Programmes" Icon={PlayCircle} color="#22D15E" />
+            <StatCard value={coachData.stats.messageCount} label="Messages non lus" Icon={MessageSquare} color="#FF8C00" />
           </div>
 
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>
@@ -217,9 +220,9 @@ export function DashboardView({ onNavigate, onOpenChat }: DashboardViewProps) {
         <>
           {/* Stats */}
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: 16, marginBottom: 32 }}>
-            <StatCard value={clientData.assignments?.length || 0} label="Programmes actifs" icon="▶" />
-            <StatCard value={clientData.upcomingSessions?.length || 0} label="Séances à venir" icon="⏱" color="#22D15E" />
-            <StatCard value={clientData.unreadMessages || 0} label="Messages non lus" icon="💬" color="#FF8C00" />
+            <StatCard value={clientData.assignments?.length || 0} label="Programmes actifs" Icon={PlayCircle} />
+            <StatCard value={clientData.upcomingSessions?.length || 0} label="Séances à venir" Icon={Clock} color="#22D15E" />
+            <StatCard value={clientData.unreadMessages || 0} label="Messages non lus" Icon={MessageSquare} color="#FF8C00" />
           </div>
 
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>

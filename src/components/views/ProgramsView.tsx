@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
+import { Swords, Zap, Dumbbell, Shield, Play, FileText, ChevronLeft, Video, Clock, Users, X } from "lucide-react";
 
 interface Video {
   id: string;
@@ -37,11 +38,13 @@ const levelColors: Record<string, string> = {
   advanced: "#FF4444",
 };
 
-const categoryIcons: Record<string, string> = {
-  technique: "🥊",
-  conditioning: "💪",
-  strength: "🏋️",
-  sparring: "⚔️",
+const CategoryIcon = ({ category, size = 24 }: { category: string; size?: number }) => {
+  const props = { size, strokeWidth: 1.6, color: "#7501D9" };
+  if (category === "technique") return <Swords {...props} />;
+  if (category === "conditioning") return <Zap {...props} />;
+  if (category === "strength") return <Dumbbell {...props} />;
+  if (category === "sparring") return <Shield {...props} />;
+  return <Play {...props} />;
 };
 
 function VideoCard({ video, onPlay }: { video: Video; onPlay: (video: Video) => void }) {
@@ -66,7 +69,7 @@ function VideoCard({ video, onPlay }: { video: Video; onPlay: (video: Video) => 
         display: "flex", alignItems: "center", justifyContent: "center",
         position: "relative"
       }}>
-        {!thumbnail && <span style={{ fontSize: 28, opacity: 0.3 }}>▶</span>}
+        {!thumbnail && <Play size={28} color="rgba(255,255,255,0.3)" />}
         <div style={{
           position: "absolute", inset: 0, background: "rgba(0,0,0,0.3)",
           display: "flex", alignItems: "center", justifyContent: "center",
@@ -127,8 +130,8 @@ function WorkoutTimer({ defaultSeconds = 180 }: { defaultSeconds?: number }) {
       background: "rgba(255,255,255,0.04)",
       borderRadius: 12, border: `1px solid ${done ? "rgba(255,68,68,0.3)" : urgent ? "rgba(255,140,0,0.3)" : "rgba(117,1,217,0.2)"}`
     }}>
-      <div style={{ color: "#7501D9", fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 14 }}>
-        ⏱ Timer de séance
+      <div style={{ display: "flex", alignItems: "center", gap: 7, color: "#7501D9", fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 14 }}>
+        <Clock size={13} strokeWidth={2} /> Timer de séance
       </div>
 
       {/* Progress bar */}
@@ -221,11 +224,12 @@ function VideoPlayer({ video, onClose }: { video: Video; onClose: () => void }) 
           <button
             onClick={onClose}
             style={{
-              background: "rgba(255,255,255,0.1)", border: "none",
+              background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.1)",
               color: "white", width: 36, height: 36, borderRadius: 8,
-              cursor: "pointer", fontSize: 18, flexShrink: 0
+              cursor: "pointer", flexShrink: 0,
+              display: "flex", alignItems: "center", justifyContent: "center"
             }}
-          >✕</button>
+          ><X size={16} strokeWidth={2} /></button>
         </div>
         <div style={{ position: "relative", paddingBottom: "56.25%", height: 0 }}>
           <iframe
@@ -242,8 +246,8 @@ function VideoPlayer({ video, onClose }: { video: Video; onClose: () => void }) 
             borderRadius: 12,
             border: "1px solid rgba(255,255,255,0.08)"
           }}>
-            <div style={{ color: "#7501D9", fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10 }}>
-              Description de l&apos;exercice
+            <div style={{ display: "flex", alignItems: "center", gap: 7, color: "#7501D9", fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10 }}>
+              <FileText size={13} strokeWidth={2} /> Description de l&apos;exercice
             </div>
             <p style={{ color: "#D0D0D0", fontSize: 14, lineHeight: 1.7, whiteSpace: "pre-wrap", margin: 0 }}>
               {video.description}
@@ -332,13 +336,15 @@ export function ProgramsView() {
           onClick={() => setSelectedProgram(null)}
           style={{ color: "#A0A0A0", background: "none", border: "none", cursor: "pointer", marginBottom: 24, fontSize: 13, display: "flex", alignItems: "center", gap: 6 }}
         >
-          ← Retour aux programmes
+          <ChevronLeft size={16} /> Retour aux programmes
         </button>
 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 24 }}>
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 8 }}>
-              <span style={{ fontSize: 28 }}>{categoryIcons[prog.category] || "🥊"}</span>
+              <div style={{ width: 44, height: 44, borderRadius: 10, background: "rgba(117,1,217,0.15)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <CategoryIcon category={prog.category} size={22} />
+              </div>
               <h1 style={{ fontSize: 32 }}>{prog.title}</h1>
             </div>
             {prog.description && (
@@ -552,7 +558,7 @@ export function ProgramsView() {
 
       {programs.length === 0 ? (
         <div style={{ textAlign: "center", padding: "80px 0", color: "#A0A0A0" }}>
-          <div style={{ fontSize: 48, marginBottom: 16 }}>📋</div>
+          <div style={{ marginBottom: 16, opacity: 0.3 }}><FileText size={48} color="white" strokeWidth={1} /></div>
           <p style={{ fontSize: 16, marginBottom: 8 }}>Aucun programme pour l&apos;instant</p>
           {isCoach && (
             <button className="btn-primary" style={{ padding: "10px 24px", marginTop: 16 }}
@@ -574,11 +580,10 @@ export function ProgramsView() {
               >
                 {/* Cover */}
                 <div style={{
-                  height: 120, background: "linear-gradient(135deg, rgba(117,1,217,0.3), rgba(117,1,217,0.1))",
+                  height: 120, background: "linear-gradient(135deg, rgba(117,1,217,0.18), rgba(0,0,0,0.3))",
                   display: "flex", alignItems: "center", justifyContent: "center",
-                  fontSize: 48
                 }}>
-                  {categoryIcons[prog.category] || "🥊"}
+                  <CategoryIcon category={prog.category} size={44} />
                 </div>
                 <div style={{ padding: 20 }}>
                   <div style={{ display: "flex", gap: 6, marginBottom: 10 }}>
@@ -600,10 +605,10 @@ export function ProgramsView() {
                     </p>
                   )}
                   <div style={{ display: "flex", gap: 16, color: "#A0A0A0", fontSize: 12 }}>
-                    <span>📹 {prog._count?.videos || prog.videos?.length || 0} vidéos</span>
-                    <span>📅 {prog.duration}sem</span>
+                    <span style={{ display: "flex", alignItems: "center", gap: 4 }}><Video size={12} strokeWidth={1.8} />{prog._count?.videos || prog.videos?.length || 0} vidéos</span>
+                    <span>{prog.duration} sem</span>
                     {isCoach && prog._count && (
-                      <span>👥 {prog._count.assignments} athlètes</span>
+                      <span style={{ display: "flex", alignItems: "center", gap: 4 }}><Users size={12} strokeWidth={1.8} />{prog._count.assignments}</span>
                     )}
                   </div>
                   {isCoach && (
