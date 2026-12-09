@@ -70,7 +70,7 @@ export default function Landing() {
         </section>
 
         <section className="mx-auto max-w-5xl px-4 pb-14">
-          <img src="/screenshots/overview.png" alt="Tableau de bord de l'application (données fictives)" loading="lazy" className="w-full rounded-xl border border-border shadow-lg" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none' }} />
+          <img src={import.meta.env.BASE_URL + 'screenshots/overview.png'} alt="Tableau de bord de l'application (données fictives)" loading="lazy" className="w-full rounded-xl border border-border shadow-lg" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none' }} />
           <p className="mt-2 text-center text-xs text-muted">Capture réelle de l'application, mode démonstration (données fictives).</p>
         </section>
 
@@ -93,8 +93,8 @@ export default function Landing() {
             {['Importez vos factures et votre relevé (CSV/Excel, Stripe, PayPal).', 'Validez les quelques cas incertains que l\'assistant vous présente.', 'Consultez votre tableau de bord et exportez le dossier pour votre comptable.'].map((s, i) => <li key={s}><Card className="h-full p-5"><span className="grid h-8 w-8 place-items-center rounded-full bg-primary text-sm font-semibold text-primary-fg">{i + 1}</span><p className="mt-3 text-sm">{s}</p></Card></li>)}
           </ol>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            <figure><img src="/screenshots/reconciliation.png" alt="Écran de rapprochement (données fictives)" loading="lazy" className="w-full rounded-xl border border-border" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none' }} /></figure>
-            <figure><img src="/screenshots/documents.png" alt="Écran des documents (données fictives)" loading="lazy" className="w-full rounded-xl border border-border" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none' }} /></figure>
+            <figure><img src={import.meta.env.BASE_URL + 'screenshots/reconciliation.png'} alt="Écran de rapprochement (données fictives)" loading="lazy" className="w-full rounded-xl border border-border" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none' }} /></figure>
+            <figure><img src={import.meta.env.BASE_URL + 'screenshots/documents.png'} alt="Écran des documents (données fictives)" loading="lazy" className="w-full rounded-xl border border-border" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none' }} /></figure>
           </div>
         </section>
 
