@@ -1,0 +1,15 @@
+# Configuration minimale pour `supabase start` / `supabase db push`. Les Edge Functions vérifient elles-mêmes le JWT.
+project_id = "clairo"
+
+[auth]
+enable_signup = true
+enable_confirmations = true
+minimum_password_length = 10
+password_requirements = "lower_upper_letters_digits"
+
+[functions.extract-document]
+verify_jwt = true
+[functions.assistant]
+verify_jwt = true
+[functions.delete-account]
+verify_jwt = true
