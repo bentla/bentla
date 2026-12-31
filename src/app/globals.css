@@ -217,3 +217,21 @@ select option {
   .sidebar-desktop { display: flex; }
   .bottom-bar { display: none; }
 }
+
+.chat { height: 100vh; }
+.chat-back { display: none; background: none; border: none; color: white; cursor: pointer; }
+
+@media (max-width: 768px) {
+  .page { padding: 20px 16px !important; }
+  .two-col { grid-template-columns: minmax(0, 1fr) !important; }
+  .video-fields { grid-template-columns: 1fr 1fr !important; }
+  .timer-card { padding: 20px 12px !important; }
+
+  /* Chat shows either the list or the conversation */
+  .chat { height: calc(100dvh - 68px); }
+  .chat-list { width: 100% !important; }
+  .chat-thread { display: none !important; }
+  .chat-open .chat-list { display: none !important; }
+  .chat-open .chat-thread { display: flex !important; }
+  .chat-back { display: flex; }
+}

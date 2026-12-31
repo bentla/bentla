@@ -1,7 +1,7 @@
 "use client";
 
 import { useSession, signOut } from "next-auth/react";
-import { LayoutDashboard, PlayCircle, CalendarDays, MessageSquare, Users, User, LogOut, ChevronLeft, MessageCircleMore } from "lucide-react";
+import { LayoutDashboard, PlayCircle, CalendarDays, MessageSquare, Users, User, LogOut, ChevronLeft, Dumbbell } from "lucide-react";
 
 type View = "dashboard" | "programs" | "session" | "chat" | "profile" | "forum";
 
@@ -60,10 +60,7 @@ export function Sidebar({ activeView, onNavigate, unreadCount = 0, collapsed, on
                 flexShrink: 0,
                 boxShadow: "0 0 14px rgba(117, 1, 217, 0.4)"
               }}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M14.5 2a4.5 4.5 0 0 1 4.5 4.5v1a4.5 4.5 0 0 1-4.5 4.5h-1L9 16.5V12H7.5A4.5 4.5 0 0 1 3 7.5v-1A4.5 4.5 0 0 1 7.5 2h7Z"/>
-                  <path d="M9 12v4.5a2 2 0 0 0 2 2h2l2 3v-3h1a2 2 0 0 0 2-2v-1"/>
-                </svg>
+                <Dumbbell size={18} color="white" />
               </div>
               <span style={{
                 fontFamily: "'Barlow Condensed', sans-serif",
@@ -81,10 +78,7 @@ export function Sidebar({ activeView, onNavigate, unreadCount = 0, collapsed, on
               boxShadow: "0 0 14px rgba(117, 1, 217, 0.4)",
               cursor: "pointer"
             }} onClick={() => onCollapsedChange(false)}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M14.5 2a4.5 4.5 0 0 1 4.5 4.5v1a4.5 4.5 0 0 1-4.5 4.5h-1L9 16.5V12H7.5A4.5 4.5 0 0 1 3 7.5v-1A4.5 4.5 0 0 1 7.5 2h7Z"/>
-                <path d="M9 12v4.5a2 2 0 0 0 2 2h2l2 3v-3h1a2 2 0 0 0 2-2v-1"/>
-              </svg>
+              <Dumbbell size={18} color="white" />
             </div>
           )}
           {!collapsed && (
@@ -246,13 +240,13 @@ export function Sidebar({ activeView, onNavigate, unreadCount = 0, collapsed, on
               style={{
                 background: "none", border: "none", cursor: "pointer",
                 display: "flex", flexDirection: "column", alignItems: "center", gap: 2,
-                padding: "4px 12px", position: "relative",
+                flex: 1, minWidth: 0, padding: "4px 0", position: "relative",
                 color: isActive ? "#7501D9" : "#555",
                 transition: "color 0.15s",
               }}
             >
               <item.Icon size={20} strokeWidth={isActive ? 2.2 : 1.8} />
-              <span style={{ fontSize: 9, textTransform: "uppercase", letterSpacing: "0.04em", lineHeight: 1 }}>
+              <span style={{ fontSize: 8, textTransform: "uppercase", letterSpacing: "0.04em", lineHeight: 1 }}>
                 {item.label}
               </span>
               {hasNotif && (

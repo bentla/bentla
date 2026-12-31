@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useSession } from "next-auth/react";
+import { RotateCcw, Trophy, Timer, Calendar, Plus } from "lucide-react";
 
 interface TrainingSession {
   id: string;
@@ -198,7 +199,7 @@ function RoundTimer() {
             className="btn-ghost"
             style={{ padding: "14px 20px", fontSize: 14 }}
           >
-            ↺ Reset
+            <RotateCcw size={14} style={{ display: "inline", verticalAlign: "middle", marginRight: 6 }} />Reset
           </button>
         )}
       </div>
@@ -258,7 +259,7 @@ function RoundTimer() {
 
       {phase === "finished" && (
         <div className="card" style={{ textAlign: "center", padding: 24, borderColor: "rgba(34, 209, 94, 0.3)" }}>
-          <div style={{ fontSize: 40, marginBottom: 12 }}>🏆</div>
+          <Trophy size={38} color="#22D15E" style={{ margin: "0 auto 12px" }} />
           <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 24, color: "#22D15E" }}>
             ENTRAÎNEMENT TERMINÉ !
           </div>
@@ -323,9 +324,9 @@ export function SessionView() {
   if (loading) return <div style={{ padding: 32, color: "#A0A0A0" }}>Chargement...</div>;
 
   return (
-    <div style={{ padding: 32, maxWidth: 1000 }}>
+    <div className="page" style={{ padding: 32, maxWidth: 1000 }}>
       {/* Header */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 32 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12, marginBottom: 32 }}>
         <h1 style={{ fontSize: 36 }}>Séances</h1>
         <div style={{ display: "flex", gap: 10 }}>
           <button
@@ -338,18 +339,18 @@ export function SessionView() {
               borderRadius: 8, cursor: "pointer", transition: "all 0.2s"
             }}
           >
-            ⏱ Chronomètre
+            <Timer size={14} style={{ display: "inline", verticalAlign: "middle", marginRight: 6 }} />Chronomètre
           </button>
           <button className="btn-primary" style={{ padding: "10px 18px", fontSize: 13 }}
             onClick={() => setShowCreate(true)}>
-            + Planifier
+            <Plus size={14} style={{ display: "inline", verticalAlign: "middle", marginRight: 4 }} />Planifier
           </button>
         </div>
       </div>
 
       {/* Round Timer */}
       {showTimer && (
-        <div className="card" style={{ padding: 32, marginBottom: 32, textAlign: "center" }}>
+        <div className="card timer-card" style={{ padding: 32, marginBottom: 32, textAlign: "center" }}>
           <h2 style={{ fontSize: 22, marginBottom: 24, color: "#A0A0A0" }}>CHRONOMÈTRE DE ROUNDS</h2>
           <RoundTimer />
         </div>
@@ -476,7 +477,7 @@ export function SessionView() {
 
       {sessions.length === 0 && (
         <div style={{ textAlign: "center", padding: "60px 0", color: "#A0A0A0" }}>
-          <div style={{ fontSize: 48, marginBottom: 16 }}>📅</div>
+          <Calendar size={44} strokeWidth={1} style={{ margin: "0 auto 16px", opacity: 0.5 }} />
           <p>Aucune séance planifiée</p>
         </div>
       )}

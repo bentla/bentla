@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
-import { Swords, Zap, Dumbbell, Shield, Play, FileText, ChevronLeft, Video, Clock, Users, X } from "lucide-react";
+import { Swords, Zap, Dumbbell, Shield, Play, FileText, ChevronLeft, Video, Clock, Users, X, Pause, RotateCcw } from "lucide-react";
 
 interface Video {
   id: string;
@@ -80,7 +80,7 @@ function VideoCard({ video, onPlay }: { video: Video; onPlay: (video: Video) => 
             background: "#7501D9",
             display: "flex", alignItems: "center", justifyContent: "center",
             fontSize: 16
-          }}>▶</div>
+          }}><Play size={16} color="white" /></div>
         </div>
       </div>
       <div style={{ padding: "10px 12px" }}>
@@ -162,10 +162,12 @@ function WorkoutTimer({ defaultSeconds = 180 }: { defaultSeconds?: number }) {
               background: running ? "rgba(255,68,68,0.15)" : "rgba(117,1,217,0.2)",
               border: `1px solid ${running ? "rgba(255,68,68,0.4)" : "rgba(117,1,217,0.4)"}`,
               color: running ? "#FF4444" : "#7501D9",
-              padding: "8px 20px", borderRadius: 8, cursor: "pointer", fontSize: 13, fontWeight: 600
+              padding: "8px 20px", borderRadius: 8, cursor: "pointer", fontSize: 13, fontWeight: 600,
+              display: "flex", alignItems: "center", gap: 6
             }}
           >
-            {running ? "⏸ Pause" : done ? "↺ Restart" : "▶ Start"}
+            {running ? <Pause size={13} /> : done ? <RotateCcw size={13} /> : <Play size={13} />}
+            {running ? "Pause" : done ? "Recommencer" : "Démarrer"}
           </button>
           <button
             onClick={reset}
@@ -209,10 +211,10 @@ function VideoPlayer({ video, onClose }: { video: Video; onClose: () => void }) 
     <div style={{
       position: "fixed", inset: 0, background: "rgba(0,0,0,0.92)",
       zIndex: 1000, display: "flex", flexDirection: "column",
-      alignItems: "center", justifyContent: "center", padding: 24,
+      alignItems: "center", padding: "24px 16px",
       overflowY: "auto"
     }}>
-      <div style={{ width: "100%", maxWidth: 900 }}>
+      <div style={{ width: "100%", maxWidth: 900, margin: "auto 0" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
           <div>
             <h2 style={{ fontSize: 20, color: "white", marginBottom: 4 }}>{video.title}</h2>
@@ -328,7 +330,7 @@ export function ProgramsView() {
     const weeks = [...new Set(prog.videos?.map((v) => v.week) || [])].sort((a, b) => a - b);
 
     return (
-      <div style={{ padding: 32, maxWidth: 1000 }}>
+      <div className="page" style={{ padding: 32, maxWidth: 1000 }}>
         {playingVideo && (
           <VideoPlayer video={playingVideo} onClose={() => setPlayingVideo(null)} />
         )}
@@ -393,7 +395,7 @@ export function ProgramsView() {
   }
 
   return (
-    <div style={{ padding: 32, maxWidth: 1100 }}>
+    <div className="page" style={{ padding: 32, maxWidth: 1100 }}>
       {playingVideo && (
         <VideoPlayer video={playingVideo} onClose={() => setPlayingVideo(null)} />
       )}
@@ -489,7 +491,7 @@ export function ProgramsView() {
               </div>
               {newProgram.videos.map((v, i) => (
                 <div key={i} className="card" style={{ padding: 16, marginBottom: 12 }}>
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 60px 60px", gap: 10, marginBottom: 10 }}>
+                  <div className="video-fields" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 60px 60px", gap: 10, marginBottom: 10 }}>
                     <input value={v.title} onChange={(e) => {
                       const vids = [...newProgram.videos];
                       vids[i] = { ...vids[i], title: e.target.value };
@@ -541,7 +543,7 @@ export function ProgramsView() {
       )}
 
       {/* Header */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 32 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12, marginBottom: 32 }}>
         <div>
           <h1 style={{ fontSize: 36, marginBottom: 4 }}>{isCoach ? "Mes Programmes" : "Mes Programmes"}</h1>
           <p style={{ color: "#A0A0A0", fontSize: 14 }}>
@@ -568,7 +570,7 @@ export function ProgramsView() {
           )}
         </div>
       ) : (
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 20 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(280px, 100%), 1fr))", gap: 20 }}>
           {programs.map((p) => {
             const prog = getProgramData(p);
             return (

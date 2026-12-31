@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { areLinked } from "@/lib/access";
 
 export async function GET(req: NextRequest) {
   const session = await getServerSession(authOptions);
@@ -36,14 +37,25 @@ export async function GET(req: NextRequest) {
     for (const m of received) {
       const key = m.sender.id;
       const existing = conversationMap.get(key);
-      const unread = existing?.unread || 0;
-      if (!existing || m.createdAt > existing.lastDate) {
-        conversationMap.set(key, {
-          user: m.sender,
-          lastMessage: m.content,
-          lastDate: m.createdAt,
-          unread: !m.read ? unread + 1 : unread,
-        });
+      const newer = !existing || m.createdAt > existing.lastDate;
+      conversationMap.set(key, {
+        user: m.sender,
+        lastMessage: newer ? m.content : existing.lastMessage,
+        lastDate: newer ? m.createdAt : existing.lastDate,
+        unread: (existing?.unread || 0) + (m.read ? 0 : 1),
+      });
+    }
+
+    // Linked contacts appear even before the first message
+    const person = { select: { id: true, name: true, avatar: true, role: true } };
+    const links = await prisma.clientCoach.findMany({
+      where: { status: "active", OR: [{ coachId: session.user.id }, { clientId: session.user.id }] },
+      include: { coach: person, client: person },
+    });
+    for (const link of links) {
+      const other = link.coachId === session.user.id ? link.client : link.coach;
+      if (!conversationMap.has(other.id)) {
+        conversationMap.set(other.id, { user: other, lastMessage: "", lastDate: link.joinedAt, unread: 0 });
       }
     }
 
@@ -78,6 +90,16 @@ export async function POST(req: NextRequest) {
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { receiverId, content, videoUrl } = await req.json();
+
+  if (typeof receiverId !== "string" || !(await areLinked(session.user.id, receiverId))) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 403 });
+  }
+  if (typeof content !== "string" || (!content.trim() && !videoUrl)) {
+    return NextResponse.json({ error: "Message vide" }, { status: 400 });
+  }
+  if (videoUrl && !String(videoUrl).startsWith(`/api/files/${session.user.id}-`)) {
+    return NextResponse.json({ error: "Vidéo invalide" }, { status: 400 });
+  }
 
   const message = await prisma.message.create({
     data: { senderId: session.user.id, receiverId, content, videoUrl: videoUrl || null },

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
-import { ChevronLeft, MessageCircle, Plus } from "lucide-react";
+import { ChevronLeft, MessageCircle } from "lucide-react";
 
 interface Author {
   id: string;
@@ -125,7 +125,7 @@ export function ForumView() {
   // Post detail view
   if (selectedPost) {
     return (
-      <div style={{ padding: 32, maxWidth: 760 }}>
+      <div className="page" style={{ padding: 32, maxWidth: 760 }}>
         <button
           onClick={() => setSelectedPost(null)}
           style={{ color: "#A0A0A0", background: "none", border: "none", cursor: "pointer", marginBottom: 24, fontSize: 13, display: "flex", alignItems: "center", gap: 6 }}
@@ -214,7 +214,7 @@ export function ForumView() {
   }
 
   return (
-    <div style={{ padding: 32, maxWidth: 760 }}>
+    <div className="page" style={{ padding: 32, maxWidth: 760 }}>
       {/* New post modal */}
       {showNew && (
         <div style={{
@@ -257,7 +257,7 @@ export function ForumView() {
       )}
 
       {/* Header */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 32 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12, marginBottom: 32 }}>
         <div>
           <h1 style={{ fontSize: 36, marginBottom: 4 }}>Forum</h1>
           <p style={{ color: "#A0A0A0", fontSize: 14 }}>Échangez avec les autres athlètes et votre coach</p>

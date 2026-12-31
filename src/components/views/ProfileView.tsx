@@ -48,13 +48,13 @@ export function ProfileView() {
   const weightDiff = latestWeight && prevWeight ? (latestWeight - prevWeight).toFixed(1) : null;
 
   return (
-    <div style={{ padding: 32, maxWidth: 900 }}>
+    <div className="page" style={{ padding: 32, maxWidth: 900 }}>
       <h1 style={{ fontSize: 36, marginBottom: 8 }}>Profil</h1>
       <p style={{ color: "#A0A0A0", fontSize: 14, marginBottom: 32 }}>
         {session?.user?.email}
       </p>
 
-      <div style={{ display: "grid", gridTemplateColumns: isCoach ? "1fr 1fr" : "1fr 1fr", gap: 24, marginBottom: 32 }}>
+      <div className="two-col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24, marginBottom: 32 }}>
         {/* Profile card */}
         <div className="card" style={{ padding: 24 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 24 }}>
@@ -73,7 +73,7 @@ export function ProfileView() {
                 color: "#7501D9", fontSize: 12, textTransform: "uppercase",
                 letterSpacing: "0.08em", marginTop: 3
               }}>
-                {session?.user?.role === "coach" ? "🏋️ Coach" : "🥊 Athlète"}
+                {session?.user?.role === "coach" ? "Coach" : "Athlète"}
               </div>
             </div>
           </div>

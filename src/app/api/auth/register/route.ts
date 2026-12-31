@@ -4,10 +4,13 @@ import { prisma } from "@/lib/prisma";
 
 export async function POST(req: NextRequest) {
   try {
-    const { email, password, name, role } = await req.json();
+    const { email, password, name } = await req.json();
 
     if (!email || !password || !name) {
       return NextResponse.json({ error: "Missing fields" }, { status: 400 });
+    }
+    if (String(password).length < 8) {
+      return NextResponse.json({ error: "Mot de passe : 8 caractères minimum" }, { status: 400 });
     }
 
     const existing = await prisma.user.findUnique({ where: { email } });
@@ -22,7 +25,7 @@ export async function POST(req: NextRequest) {
         email,
         password: hashed,
         name,
-        role: role === "coach" ? "coach" : "client",
+        role: "client",
       },
     });
 

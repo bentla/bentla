@@ -3,11 +3,11 @@
 import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
+import { Dumbbell } from "lucide-react";
 
 export default function LoginPage() {
   const router = useRouter();
   const [isRegister, setIsRegister] = useState(false);
-  const [role, setRole] = useState<"coach" | "client">("coach");
   const [form, setForm] = useState({ email: "", password: "", name: "" });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -21,7 +21,7 @@ export default function LoginPage() {
       const res = await fetch("/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, role }),
+        body: JSON.stringify(form),
       });
       if (!res.ok) {
         const data = await res.json();
@@ -71,9 +71,8 @@ export default function LoginPage() {
               width: 56, height: 56, borderRadius: 14,
               background: "#7501D9",
               display: "flex", alignItems: "center", justifyContent: "center",
-              fontSize: 28,
               boxShadow: "0 0 30px rgba(117, 1, 217, 0.5)"
-            }}>🥊</div>
+            }}><Dumbbell size={28} color="white" /></div>
             <span style={{
               fontFamily: "'Barlow Condensed', sans-serif",
               fontWeight: 800, fontSize: 32,
@@ -88,37 +87,6 @@ export default function LoginPage() {
 
         {/* Card */}
         <div className="card" style={{ padding: 32 }}>
-          {isRegister && (
-            <div className="flex gap-2 mb-6">
-              <button
-                type="button"
-                onClick={() => setRole("coach")}
-                className="btn-primary"
-                style={{
-                  flex: 1, padding: "10px 0", fontSize: 13, fontWeight: 600,
-                  background: role === "coach" ? "#7501D9" : "rgba(255,255,255,0.04)",
-                  color: role === "coach" ? "white" : "#A0A0A0",
-                  border: role === "coach" ? "none" : "1px solid rgba(255,255,255,0.08)"
-                }}
-              >
-                🏋️ Coach
-              </button>
-              <button
-                type="button"
-                onClick={() => setRole("client")}
-                style={{
-                  flex: 1, padding: "10px 0", fontSize: 13, fontWeight: 600,
-                  background: role === "client" ? "#7501D9" : "rgba(255,255,255,0.04)",
-                  color: role === "client" ? "white" : "#A0A0A0",
-                  border: role === "client" ? "none" : "1px solid rgba(255,255,255,0.08)",
-                  borderRadius: 8, cursor: "pointer", transition: "all 0.2s"
-                }}
-              >
-                🥊 Athlète
-              </button>
-            </div>
-          )}
-
           <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
             {isRegister && (
               <div>
@@ -127,7 +95,7 @@ export default function LoginPage() {
                 </label>
                 <input
                   type="text"
-                  placeholder="John Smith"
+                  placeholder="Prénom Nom"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   style={{ width: "100%", padding: "12px 14px", fontSize: 14 }}
@@ -141,7 +109,7 @@ export default function LoginPage() {
               </label>
               <input
                 type="email"
-                placeholder="coach@example.com"
+                placeholder="toi@exemple.com"
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
                 style={{ width: "100%", padding: "12px 14px", fontSize: 14 }}
@@ -193,7 +161,7 @@ export default function LoginPage() {
             </button>
           </div>
 
-          {!isRegister && (
+          {!isRegister && process.env.NODE_ENV !== "production" && (
             <div style={{ marginTop: 20, paddingTop: 20, borderTop: "1px solid rgba(255,255,255,0.06)" }}>
               <p style={{ color: "#555", fontSize: 11, textAlign: "center", marginBottom: 10, textTransform: "uppercase", letterSpacing: "0.08em" }}>
                 Comptes démo

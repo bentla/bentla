@@ -1,29 +1,52 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
-import path from "path";
+import library from "./data/library.json";
+import { dbPath } from "../src/lib/paths";
 
 const { PrismaLibSql } = require("@prisma/adapter-libsql");
 
-const dbPath = path.resolve(process.cwd(), "dev.db");
 const adapter = new PrismaLibSql({ url: `file://${dbPath}` });
 const prisma = new PrismaClient({ adapter });
+
+async function importLibrary(coachId: string) {
+  const programs = [];
+  for (const { videos, ...data } of library) {
+    const existing = await prisma.program.findFirst({ where: { coachId, title: data.title } });
+    programs.push(existing ?? (await prisma.program.create({ data: { ...data, coachId, videos: { create: videos } } })));
+  }
+  return programs;
+}
 
 async function main() {
   console.log("Seeding database...");
 
-  const coachPassword = await bcrypt.hash("demo123", 10);
+  // With COACH_EMAIL set, create the real coach account and no demo data
+  const realEmail = process.env.COACH_EMAIL;
+  const password = realEmail ? process.env.COACH_PASSWORD : "demo123";
+  if (!password || (realEmail && password.length < 8)) {
+    throw new Error("COACH_PASSWORD (8 caractères minimum) est requis");
+  }
+  if (!realEmail && process.env.NODE_ENV === "production") {
+    throw new Error("En production, définir COACH_EMAIL et COACH_PASSWORD");
+  }
+
   const coach = await prisma.user.upsert({
-    where: { email: "coach@demo.com" },
+    where: { email: realEmail || "coach@demo.com" },
     update: {},
     create: {
-      email: "coach@demo.com",
+      email: realEmail || "coach@demo.com",
       name: "Coach Ben",
-      password: coachPassword,
+      password: await bcrypt.hash(password, 10),
       role: "coach",
-      bio: "Coach de boxe professionnel — 10 ans d'expérience",
     },
   });
+
+  const modules = await importLibrary(coach.id);
+  if (realEmail) {
+    console.log(`Compte coach prêt : ${realEmail}, ${modules.length} modules`);
+    return;
+  }
 
   const athletePassword = await bcrypt.hash("demo123", 10);
   const athlete = await prisma.user.upsert({
@@ -97,24 +120,35 @@ async function main() {
     create: { programId: program1.id, clientId: athlete.id, currentWeek: 1 },
   });
 
+  for (const program of modules) {
+    await prisma.programAssignment.upsert({
+      where: { programId_clientId: { programId: program.id, clientId: athlete.id } },
+      update: {},
+      create: { programId: program.id, clientId: athlete.id },
+    });
+  }
+
+  // Sample history is only added once
+  if (await prisma.message.count({ where: { senderId: coach.id, receiverId: athlete.id } })) return;
+
   await prisma.message.createMany({
     data: [
       {
         senderId: coach.id,
         receiverId: athlete.id,
-        content: "Salut Alex ! Comment s'est passé l'entraînement d'hier ? 💪",
+        content: "Salut Alex ! Comment s'est passé l'entraînement d'hier ?",
         createdAt: new Date(Date.now() - 86400000),
       },
       {
         senderId: athlete.id,
         receiverId: coach.id,
-        content: "Super coach ! La combinaison 1-2 commence à devenir fluide 🥊",
+        content: "Super coach ! La combinaison 1-2 commence à devenir fluide",
         createdAt: new Date(Date.now() - 82800000),
       },
       {
         senderId: coach.id,
         receiverId: athlete.id,
-        content: "Parfait ! Pour demain, concentre-toi sur les déplacements. À vendredi pour le sparring 🥊",
+        content: "Parfait ! Pour demain, concentre-toi sur les déplacements. À vendredi pour le sparring",
         createdAt: new Date(Date.now() - 3600000),
       },
     ],
@@ -148,7 +182,7 @@ async function main() {
     }).catch(() => {});
   }
 
-  console.log("✅ Seeded successfully!");
+  console.log("Seeded successfully!");
   console.log("Coach: coach@demo.com / demo123");
   console.log("Athlete: athlete@demo.com / demo123");
 }

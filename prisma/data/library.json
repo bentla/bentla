@@ -1,0 +1,1271 @@
+[
+ {
+  "title": "Module 1 : Découverte & Préparation",
+  "description": "Module 1 : Découverte & Préparation — 10 vidéos",
+  "level": "beginner",
+  "category": "technique",
+  "duration": 2,
+  "videos": [
+   {
+    "title": "Zone de frappe",
+    "description": "2 rounds de 2 min (shadow) · à chaque coup, nomme la cible dans ta tête (menton, plexus, foie).\n\nUn boxeur qui vise touche. Un boxeur qui balance au hasard fatigue et prend des contres.",
+    "url": "https://www.youtube.com/watch?v=2hA4yAR4_54",
+    "duration": null,
+    "week": 1,
+    "day": 1,
+    "order": 1
+   },
+   {
+    "title": "Échauffement articulaire",
+    "description": "5-7 min · 10 rotations par zone, du haut vers le bas (cou, épaules, coudes, poignets, buste, hanches, genoux, chevilles).\n\nLent et contrôlé. Tu chauffes, tu ne forces jamais. Une articulation froide, c'est une blessure qui attend.",
+    "url": "https://www.youtube.com/watch?v=uxhhcb9lnbQ",
+    "duration": null,
+    "week": 1,
+    "day": 2,
+    "order": 2
+   },
+   {
+    "title": "Position boxe",
+    "description": "3×1 min de tenue de garde face au miroir · vérifie : tu peux avancer, reculer et frapper sans te déséquilibrer ?\n\nTrop raide ou trop droit = lent et cible facile. Reste souple, assis sur tes appuis.\n\nDécouvrez comment vous positionner en boxe, la position de vos, l'écart entre vos, jambe, les déplacements.",
+    "url": "https://www.youtube.com/watch?v=KM3ctS7g1gE",
+    "duration": null,
+    "week": 1,
+    "day": 3,
+    "order": 3
+   },
+   {
+    "title": "position boxe 2",
+    "description": "3×1 min de garde en mouvement · maintiens ta structure pendant que tu te déplaces.\n\nLa garde ne tient pas qu'à l'arrêt. Si elle s'ouvre dès que tu bouges, elle sert à rien.",
+    "url": "https://www.youtube.com/watch?v=qE-xq-_f-gs",
+    "duration": null,
+    "week": 1,
+    "day": 4,
+    "order": 4
+   },
+   {
+    "title": "Différente garde boxe",
+    "description": "3×1,5 min (shadow), une garde par round · ressens ce que chacune t'offre et ce qu'elle t'expose.\n\nLa bonne garde colle à ta morpho et au moment du combat, pas à ce qui fait joli.",
+    "url": "https://www.youtube.com/watch?v=Vpu1u1etkds",
+    "duration": null,
+    "week": 1,
+    "day": 5,
+    "order": 5
+   },
+   {
+    "title": "Utilité du shadow boxing",
+    "description": "3×2 min · R1 déplacements seuls, R2 coups simples, R3 tu imagines un adversaire et tu réagis à lui.\n\nUn shadow où tu penses à rien sert à rien. Un shadow où tu vois l'adversaire vaut de l'or.",
+    "url": "https://www.youtube.com/watch?v=Es0P6WEF0c4",
+    "duration": null,
+    "week": 1,
+    "day": 6,
+    "order": 6
+   },
+   {
+    "title": "Respiration boxe",
+    "description": "3×2 min (shadow) · une expiration sèche et audible (« tss ») à chaque coup.\n\nBloquer sa respiration = se vider en 1 round. Le souffle, c'est ton moteur.",
+    "url": "https://www.youtube.com/watch?v=OniDoZYLhiQ",
+    "duration": null,
+    "week": 1,
+    "day": 7,
+    "order": 7
+   },
+   {
+    "title": "placement pieds boxe",
+    "description": "3×1,5 min de déplacements (avant/arrière/latéral), écartement constant, pieds jamais croisés.\n\nPieds collés ou croisés = par terre au premier appui adverse. Ton écartement, c'est ta stabilité.",
+    "url": "https://www.youtube.com/watch?v=Qa4uEsUsoMI",
+    "duration": null,
+    "week": 1,
+    "day": 8,
+    "order": 8
+   },
+   {
+    "title": "Mettre ses bandes de boxe",
+    "description": "Savoir technique · 5 min · boucle au pouce → poignet → paume → entre chaque doigt → verrouillage des phalanges → retour poignet.\n\nTrop lâche : ça protège rien. Trop serré : ta main s'endort. Tu dois sentir un bloc, pas un garrot.\n\nApprenez comment mettre vos gants de boxe.",
+    "url": "https://www.youtube.com/watch?v=C_fQGNk9-Ic",
+    "duration": null,
+    "week": 1,
+    "day": 9,
+    "order": 9
+   },
+   {
+    "title": "Apprendre à faire de la corde à sauter",
+    "description": "3×2 min, 45 s de repos · progression : saut simple 2 pieds → alternance des pieds → rythme rapide.\n\nOn saute avec les poignets et les chevilles, pas avec les bras et les genoux. Léger, silencieux, sur la plante des pieds.",
+    "url": "https://www.youtube.com/watch?v=qbJF4mqQEJ4",
+    "duration": null,
+    "week": 1,
+    "day": 10,
+    "order": 10
+   }
+  ]
+ },
+ {
+  "title": "Module 2 : Déplacements et gestion de l'espace",
+  "description": "Module 2 : Déplacements et gestion de l'espace — 10 vidéos",
+  "level": "advanced",
+  "category": "technique",
+  "duration": 2,
+  "videos": [
+   {
+    "title": "Déplacement boxe",
+    "description": "3×2 min (shadow) · avant/arrière/latéral, pieds jamais croisés.\n\nTu te déplaces sur la plante des pieds, jamais à plat. Léger, prêt à repartir.\n\nCette vidéo explique les techniques fondamentales de déplacement en boxe pour améliorer l'agilité et l’efficacité sur le ring. Elle propose des conseils pratiques pour adopter les bons mouvements et se déplacer comme un boxeur expérimenté.",
+    "url": "https://www.youtube.com/watch?v=PSEJztkM4FM",
+    "duration": null,
+    "week": 1,
+    "day": 1,
+    "order": 1
+   },
+   {
+    "title": "exercice deplacement boxe",
+    "description": "3×2 min · petits pas rapides, garde haute pendant le déplacement.\n\nUn déplacement, c'est petit et rapide. Les grands pas te déséquilibrent.",
+    "url": "https://www.youtube.com/watch?v=xwTVlH8jNHw",
+    "duration": null,
+    "week": 1,
+    "day": 2,
+    "order": 2
+   },
+   {
+    "title": "Exercice déplacement boxe",
+    "description": "3×2 min · enchaîne déplacement puis frappe sans temps mort.\n\nBouger pour bouger sert à rien. Tu te déplaces pour frapper ou éviter.",
+    "url": "https://www.youtube.com/watch?v=B7NP6qwnyLQ",
+    "duration": null,
+    "week": 1,
+    "day": 3,
+    "order": 3
+   },
+   {
+    "title": "Exercice déplacement boxe 2",
+    "description": "3×2 min · déplacement + coup + re-déplacement (touche et bouge).\n\nFrappe et sors. Rester planté après ton coup, c'est prendre le retour.",
+    "url": "https://www.youtube.com/watch?v=DGkSaq9Ar8Q",
+    "duration": null,
+    "week": 1,
+    "day": 4,
+    "order": 4
+   },
+   {
+    "title": "Déplacement boxe3",
+    "description": "3×2 min · change d'angle après chaque série de pas.\n\nNe recule pas en ligne droite. Prends l'angle, sors de l'axe de l'adversaire.",
+    "url": "https://www.youtube.com/watch?v=S-JeB_Rz2sA",
+    "duration": null,
+    "week": 1,
+    "day": 5,
+    "order": 5
+   },
+   {
+    "title": "Pivot boxe",
+    "description": "3×1,5 min · pivot sur le pied avant pour changer d'angle.\n\nLe pivot te sort de la ligne de tir sans reculer. Tu tournes autour, tu ne fuis pas.",
+    "url": "https://www.youtube.com/watch?v=xzRkWnc5QXM",
+    "duration": null,
+    "week": 1,
+    "day": 6,
+    "order": 6
+   },
+   {
+    "title": "L step boxe",
+    "description": "3×1,5 min · L-Step : latéral puis recul en L pour casser l'axe.\n\nLe L-Step casse la poursuite : tu disparais de son angle d'attaque.",
+    "url": "https://www.youtube.com/watch?v=ldp9KxO856Y",
+    "duration": null,
+    "week": 1,
+    "day": 7,
+    "order": 7
+   },
+   {
+    "title": "Le débordement",
+    "description": "3×2 min · déborde sur le côté de l'adversaire après ta frappe.\n\nDéborder, c'est te placer là où il ne peut plus te toucher mais toi si.",
+    "url": "https://www.youtube.com/watch?v=YZNJdEQv7CE",
+    "duration": null,
+    "week": 1,
+    "day": 8,
+    "order": 8
+   },
+   {
+    "title": "Attitude boxe",
+    "description": "3×2 min (shadow) · garde l'attitude de combat même fatigué.\n\nTon attitude parle avant tes poings. Debout, menton rentré, regard dur.",
+    "url": "https://www.youtube.com/watch?v=-yjLJ1WOIAE",
+    "duration": null,
+    "week": 1,
+    "day": 9,
+    "order": 9
+   },
+   {
+    "title": "Gestion de l'espace boxe",
+    "description": "3×2 min · occupe le centre, repousse l'adversaire vers les cordes.\n\nQui tient le centre tient le combat. Ne te laisse pas coller au bord.",
+    "url": "https://www.youtube.com/watch?v=ge7ZX8W0Ia0",
+    "duration": null,
+    "week": 1,
+    "day": 10,
+    "order": 10
+   }
+  ]
+ },
+ {
+  "title": "Module 3 : Coups de base et avancé",
+  "description": "Module 3 : Coups de base et avancé — 17 vidéos",
+  "level": "beginner",
+  "category": "technique",
+  "duration": 4,
+  "videos": [
+   {
+    "title": "Jab correct boxe",
+    "description": "3×2 min · jab au sac/shadow, épaule qui protège le menton.\n\nLe jab, c'est ton mètre et ton dérangeur. Il part et revient sec, pas mou.",
+    "url": "https://www.youtube.com/watch?v=SHmLMevD4c0",
+    "duration": null,
+    "week": 1,
+    "day": 1,
+    "order": 1
+   },
+   {
+    "title": "Direct boxe",
+    "description": "3×2 min · directs jab-cross, rotation des hanches sur le cross.\n\nLa puissance du direct vient du sol et des hanches, pas du bras seul.\n\nApprenez à placer vos directs en boxe anglaise. Votre jab et votre cross",
+    "url": "https://www.youtube.com/watch?v=KJFnvYuzgh4",
+    "duration": null,
+    "week": 1,
+    "day": 2,
+    "order": 2
+   },
+   {
+    "title": "Uppercut boxe",
+    "description": "3×2 min · uppercut, fléchis les jambes et remonte avec le bassin.\n\nL'uppercut part des jambes. Si tu tapes qu'avec le bras, il n'y a rien dedans.",
+    "url": "https://www.youtube.com/watch?v=AL4fcgpdAys",
+    "duration": null,
+    "week": 1,
+    "day": 3,
+    "order": 3
+   },
+   {
+    "title": "Uppercut boxe 2",
+    "description": "3×2 min · uppercut avancé, enchaîne après une esquive basse.\n\nL'uppercut punit celui qui se penche. Place-le quand il baisse la tête.",
+    "url": "https://www.youtube.com/watch?v=nFP0LqfmFz8",
+    "duration": null,
+    "week": 1,
+    "day": 4,
+    "order": 4
+   },
+   {
+    "title": "Crochet avant boxe",
+    "description": "3×2 min · crochet avant, pivote le pied et le buste ensemble.\n\nLe crochet, c'est une rotation du corps, pas un lancer de bras.",
+    "url": "https://www.youtube.com/watch?v=CR8i3xk9B0o",
+    "duration": null,
+    "week": 1,
+    "day": 5,
+    "order": 5
+   },
+   {
+    "title": "Crochet arrière boxe",
+    "description": "3×2 min · crochet arrière, transfert de poids complet sur l'avant.\n\nTout ton poids passe dans le crochet arrière. C'est un coup qui termine.",
+    "url": "https://www.youtube.com/watch?v=JpuGXxOFTpM",
+    "duration": null,
+    "week": 1,
+    "day": 6,
+    "order": 6
+   },
+   {
+    "title": "Crochet boxe 2",
+    "description": "3×2 min · crochets G/D en déplacement latéral.\n\nEnchaîne tes crochets en bougeant : plus dur à lire, plus dur à contrer.",
+    "url": "https://www.youtube.com/watch?v=3a0x3J9vkFo",
+    "duration": null,
+    "week": 1,
+    "day": 7,
+    "order": 7
+   },
+   {
+    "title": "Gazelle punch",
+    "description": "3×2 min · gazelle punch, bond vers l'avant sur le crochet.\n\nLa gazelle casse la distance d'un coup : tu entres et tu frappes en même temps.",
+    "url": "https://www.youtube.com/watch?v=2sAhvaGBPg0",
+    "duration": null,
+    "week": 1,
+    "day": 8,
+    "order": 8
+   },
+   {
+    "title": "Crochet plongeant",
+    "description": "3×2 min · crochet plongeant par-dessus la garde adverse.\n\nLe plongeant passe au-dessus du bras. Contre les gardes trop fermées.",
+    "url": "https://www.youtube.com/watch?v=8jzl0rIOTeg",
+    "duration": null,
+    "week": 1,
+    "day": 9,
+    "order": 9
+   },
+   {
+    "title": "Jab au corps",
+    "description": "3×2 min · jab au corps, plie les jambes pour descendre.\n\nOn descend avec les jambes, pas en cassant le dos. Sinon tu manges un uppercut.",
+    "url": "https://www.youtube.com/watch?v=s55AuMGXvSI",
+    "duration": null,
+    "week": 1,
+    "day": 10,
+    "order": 10
+   },
+   {
+    "title": "cross au corps",
+    "description": "3×2 min · cross au corps, cible le plexus/foie.\n\nLe corps casse le moteur. Un adversaire touché au foie ne tient pas la distance.",
+    "url": "https://www.youtube.com/watch?v=n480fKO2Nqc",
+    "duration": null,
+    "week": 1,
+    "day": 11,
+    "order": 11
+   },
+   {
+    "title": "Crochet au corps",
+    "description": "3×2 min · crochet au corps sur les flancs (foie côté droit).\n\nLe crochet au foie, c'est le coup qui coupe le souffle. Vise, ne balance pas.",
+    "url": "https://www.youtube.com/watch?v=LcFw00hCACM",
+    "duration": null,
+    "week": 1,
+    "day": 12,
+    "order": 12
+   },
+   {
+    "title": "Uppercut au corp boxe",
+    "description": "3×2 min · uppercut au corps entre les bras.\n\nL'uppercut au corps se glisse au centre. Idéal quand il serre sa garde.",
+    "url": "https://www.youtube.com/watch?v=dL35jVs_sGw",
+    "duration": null,
+    "week": 1,
+    "day": 13,
+    "order": 13
+   },
+   {
+    "title": "3 types de crochets",
+    "description": "3×2 min · travaille les 3 crochets (court, moyen, long).\n\nUn crochet ne se règle pas au hasard : la distance décide de sa longueur.",
+    "url": "https://www.youtube.com/watch?v=sQ_YsHj8HJ0",
+    "duration": null,
+    "week": 1,
+    "day": 14,
+    "order": 14
+   },
+   {
+    "title": "le différents crochets",
+    "description": "3×2 min · varie les distances de crochet.\n\nLe même crochet change tout selon la distance. Apprends à sentir laquelle.",
+    "url": "https://www.youtube.com/watch?v=temB--bgbMM",
+    "duration": null,
+    "week": 1,
+    "day": 15,
+    "order": 15
+   },
+   {
+    "title": "3 types d'uppercuts boxe",
+    "description": "3×2 min · travaille les 3 types d'uppercut.\n\nCourt, remontant, décalé : trois uppercuts, trois usages. Ne fais pas qu'un.",
+    "url": "https://www.youtube.com/watch?v=svG19hwIqD4",
+    "duration": null,
+    "week": 1,
+    "day": 16,
+    "order": 16
+   },
+   {
+    "title": "crochet au sac",
+    "description": "3×2 min · crochets au sac, cherche l'angle et l'impact.\n\nLe sac te dit la vérité sur ton crochet : si ça claque, c'est bon. Sinon, corrige.",
+    "url": "https://www.youtube.com/watch?v=McjKzG2QkGw",
+    "duration": null,
+    "week": 1,
+    "day": 17,
+    "order": 17
+   }
+  ]
+ },
+ {
+  "title": "Module 4 : Défense et esquives",
+  "description": "Module 4 : Défense et esquives — 11 vidéos",
+  "level": "beginner",
+  "category": "technique",
+  "duration": 3,
+  "videos": [
+   {
+    "title": "Blocage boxe",
+    "description": "3×2 min · blocage des directs avec les gants, coudes serrés.\n\nBloquer, c'est absorber sans reculer la garde. Tu encaisses et tu réponds.",
+    "url": "https://www.youtube.com/watch?v=PnUwA3xnZwc",
+    "duration": null,
+    "week": 1,
+    "day": 1,
+    "order": 1
+   },
+   {
+    "title": "Blocage basic boxe",
+    "description": "3×2 min · blocage basique de tous les coups de base.\n\nLa base d'abord : si ta garde de base fuit, le reste s'écroule.",
+    "url": "https://www.youtube.com/watch?v=sqGd0Zkux3k",
+    "duration": null,
+    "week": 1,
+    "day": 2,
+    "order": 2
+   },
+   {
+    "title": "Blocage partiel avant boxe",
+    "description": "3×2 min · blocage partiel côté avant.\n\nLe blocage partiel dévie sans tout fermer : tu vois encore pour contrer.",
+    "url": "https://www.youtube.com/watch?v=CvNwJR2zBmM",
+    "duration": null,
+    "week": 1,
+    "day": 3,
+    "order": 3
+   },
+   {
+    "title": "Blocage partiel arrière boxe",
+    "description": "3×2 min · blocage partiel côté arrière.\n\nProtège l'arrière sans lâcher l'avant. Une main défend, l'autre menace.",
+    "url": "https://www.youtube.com/watch?v=htq-0TGoJo4",
+    "duration": null,
+    "week": 1,
+    "day": 4,
+    "order": 4
+   },
+   {
+    "title": "Esquive rotative",
+    "description": "3×2 min · esquive rotative, tourne autour du coup.\n\nTu ne recules pas, tu tournes. Le coup passe à côté, toi tu es déjà bien placé.",
+    "url": "https://www.youtube.com/watch?v=8ZqX7fqQrYE",
+    "duration": null,
+    "week": 1,
+    "day": 5,
+    "order": 5
+   },
+   {
+    "title": "Esquive latérale 2",
+    "description": "3×2 min · esquive latérale, buste hors de l'axe.\n\nSors la tête de la ligne, pas juste en arrière. Bouge de 10 cm, pas d'un mètre.",
+    "url": "https://www.youtube.com/watch?v=cpSwwCneLOc",
+    "duration": null,
+    "week": 1,
+    "day": 6,
+    "order": 6
+   },
+   {
+    "title": "Retrait du buste boxe",
+    "description": "3×2 min · retrait du buste sur les directs.\n\nRecule juste ce qu'il faut pour que ça frôle. Trop, et tu perds ton contre.",
+    "url": "https://www.youtube.com/watch?v=ZZq-zUhOh5I",
+    "duration": null,
+    "week": 1,
+    "day": 7,
+    "order": 7
+   },
+   {
+    "title": "Pas de retrait boxe",
+    "description": "3×2 min · esquive sans retrait, reste dans la distance.\n\nParfois tu ne recules pas : tu absorbes l'angle et tu restes en position de frappe.",
+    "url": "https://www.youtube.com/watch?v=X19h1oBPE9M",
+    "duration": null,
+    "week": 1,
+    "day": 8,
+    "order": 8
+   },
+   {
+    "title": "Les Décalages en boxe",
+    "description": "3×2 min · décalages pour sortir de l'axe adverse.\n\nLe décalage te met sur son côté aveugle. Il frappe le vide, tu frappes lui.\n\nDécouvrez comment utiliser les décalages, ce moyen de défense furtif qui permet d'esquiver un coup et contre attaquer rapidement tout en restant stable sur ces appuis.",
+    "url": "https://www.youtube.com/watch?v=Qnfnl7OOWNE",
+    "duration": null,
+    "week": 1,
+    "day": 9,
+    "order": 9
+   },
+   {
+    "title": "Parade bloqué boxe",
+    "description": "3×2 min · parade bloquée, dévie et retiens le coup.\n\nLa parade bloquée neutralise et ouvre : tu détournes son bras et tu enchaînes.",
+    "url": "https://www.youtube.com/watch?v=WnOjhoim51A",
+    "duration": null,
+    "week": 1,
+    "day": 10,
+    "order": 10
+   },
+   {
+    "title": "Parade chassé boxe",
+    "description": "3×2 min · parade chassée, tape le bras pour le dévier.\n\nTu chasses son coup d'une claque sèche : il perd sa ligne, toi tu prends la tienne.",
+    "url": "https://www.youtube.com/watch?v=N1mkzipVx3M",
+    "duration": null,
+    "week": 1,
+    "day": 11,
+    "order": 11
+   }
+  ]
+ },
+ {
+  "title": "Module 5 : Combinaisons & Drills",
+  "description": "Module 5 : Combinaisons & Drills — 15 vidéos",
+  "level": "intermediate",
+  "category": "technique",
+  "duration": 3,
+  "videos": [
+   {
+    "title": "Jab cross",
+    "description": "3×2 min · jab-cross fluide, le cross part quand le jab revient.\n\nLe 1-2, c'est ta base. Le cross doit suivre le jab sans temps mort.",
+    "url": "https://www.youtube.com/watch?v=DeNXEQPc4EI",
+    "duration": null,
+    "week": 1,
+    "day": 1,
+    "order": 1
+   },
+   {
+    "title": "Exercice boxe jab cross",
+    "description": "3×2 min (sac) · jab-cross puissance et précision.\n\nPrécision d'abord, puissance ensuite. Un 1-2 propre vaut mieux que fort et flou.",
+    "url": "https://www.youtube.com/watch?v=HyWP7CR5NNc",
+    "duration": null,
+    "week": 1,
+    "day": 2,
+    "order": 2
+   },
+   {
+    "title": "Jab jab cross",
+    "description": "3×2 min · jab-jab-cross, double le jab pour ouvrir.\n\nLe double jab installe la distance et endort la garde avant le cross.",
+    "url": "https://www.youtube.com/watch?v=2XuT08UZDDQ",
+    "duration": null,
+    "week": 1,
+    "day": 3,
+    "order": 3
+   },
+   {
+    "title": "Jab cross crochet avant",
+    "description": "3×2 min · jab-cross-crochet avant.\n\nTermine par le crochet quand sa garde s'est ouverte sur le 1-2.",
+    "url": "https://www.youtube.com/watch?v=lVHsvzTtCmE",
+    "duration": null,
+    "week": 1,
+    "day": 4,
+    "order": 4
+   },
+   {
+    "title": "Double attaque boxe",
+    "description": "3×2 min · double attaque, deux coups sur la même ouverture.\n\nNe t'arrête pas au premier coup. La deuxième attaque passe pendant qu'il réagit.",
+    "url": "https://www.youtube.com/watch?v=rqFEia-HVpE",
+    "duration": null,
+    "week": 1,
+    "day": 5,
+    "order": 5
+   },
+   {
+    "title": "Jab cross blocage cross",
+    "description": "3×2 min · jab-cross puis blocage du retour, puis cross.\n\nTu attaques, tu couvres son contre, tu repars. Attaque et défense collées.",
+    "url": "https://www.youtube.com/watch?v=zBxo-YxP_9I",
+    "duration": null,
+    "week": 1,
+    "day": 7,
+    "order": 7
+   },
+   {
+    "title": "Cross blocage cross crochet",
+    "description": "3×2 min · cross-blocage-cross-crochet, défense intégrée.\n\nFrapper sans jamais s'ouvrir : chaque coup se referme sur une garde.",
+    "url": "https://www.youtube.com/watch?v=YOQrOTS1CGM",
+    "duration": null,
+    "week": 1,
+    "day": 8,
+    "order": 8
+   },
+   {
+    "title": "Cross uppercut cross",
+    "description": "3×2 min · cross-uppercut-cross, change de niveau.\n\nAlterne les hauteurs : il ne sait plus s'il doit couvrir la tête ou le corps.",
+    "url": "https://www.youtube.com/watch?v=bGXH_-DNh0U",
+    "duration": null,
+    "week": 1,
+    "day": 9,
+    "order": 9
+   },
+   {
+    "title": "combinaison directs boxe",
+    "description": "3×2 min · enchaînements de directs variés.\n\nVarie le rythme des directs. Un enchaînement prévisible se contre tout seul.",
+    "url": "https://www.youtube.com/watch?v=218zAszHlNA",
+    "duration": null,
+    "week": 1,
+    "day": 10,
+    "order": 10
+   },
+   {
+    "title": "exercice boxe combinaison",
+    "description": "3×2 min · combinaisons libres au choix.\n\nImprovise, mais garde la structure. La liberté vient après la propreté.",
+    "url": "https://www.youtube.com/watch?v=g9NYum3wBiY",
+    "duration": null,
+    "week": 1,
+    "day": 11,
+    "order": 11
+   },
+   {
+    "title": "jab esquive uppercut uppercut crochet",
+    "description": "3×2 min · jab-esquive-uppercut-uppercut-crochet.\n\nUne combinaison avec esquive dedans : tu frappes, tu évites, tu re-frappes.",
+    "url": "https://www.youtube.com/watch?v=jRoUqJ6o5Dc",
+    "duration": null,
+    "week": 1,
+    "day": 12,
+    "order": 12
+   },
+   {
+    "title": "Répéter ça combinaisons au sac de frappe",
+    "description": "3×3 min (sac) · répète la même combinaison jusqu'à l'automatisme.\n\nLa répétition grave le geste. En combat tu n'as pas le temps de réfléchir.",
+    "url": "https://www.youtube.com/watch?v=pXelWW3kWBU",
+    "duration": null,
+    "week": 1,
+    "day": 13,
+    "order": 13
+   },
+   {
+    "title": "exercice bowe sac",
+    "description": "3×3 min (sac) · combinaisons enchaînées au sac.\n\nLe sac encaisse, toi tu construis le réflexe. Enchaîne sans casser le rythme.\n\nDans cette vidéo, je vous présente un exercice dynamique pour renforcer vos épaules et améliorer votre cardio. L'exercice consiste à enchaîner des directs en continu avec trois vitesses différentes : lente, moyenne et rapide, sur une durée de 10 secondes pour chaque rythme.",
+    "url": "https://www.youtube.com/watch?v=LQxnzokir9A",
+    "duration": null,
+    "week": 1,
+    "day": 14,
+    "order": 14
+   },
+   {
+    "title": "Exercice shadow 1",
+    "description": "3×2 min (shadow) · exercice shadow de combinaisons.\n\nEn shadow, vise un adversaire réel. Sinon tu répètes du vide.",
+    "url": "https://www.youtube.com/watch?v=g04QMDuWADI",
+    "duration": null,
+    "week": 1,
+    "day": 15,
+    "order": 15
+   },
+   {
+    "title": "Attaque contre attaque",
+    "description": "3×2 min · attaque puis contre-attaque immédiate.\n\nAprès ton attaque, il répond. Sois prêt à contrer son contre.",
+    "url": "https://www.youtube.com/watch?v=eUIIyxvXygs",
+    "duration": null,
+    "week": 1,
+    "day": 16,
+    "order": 16
+   }
+  ]
+ },
+ {
+  "title": "Module 6 : Travail de la distance & gestion",
+  "description": "Module 6 : Travail de la distance & gestion — 5 vidéos",
+  "level": "advanced",
+  "category": "technique",
+  "duration": 1,
+  "videos": [
+   {
+    "title": "Distance de frappe",
+    "description": "3×2 min · joue sur l'entrée/sortie de distance de frappe.\n\nReste au bord de sa portée : tu entres, tu touches, tu ressors.",
+    "url": "https://www.youtube.com/watch?v=vcRS23KFp-Y",
+    "duration": null,
+    "week": 1,
+    "day": 2,
+    "order": 2
+   },
+   {
+    "title": "Distance sac",
+    "description": "3×2 min (sac) · règle ta distance sur le sac.\n\nLe sac te dit si tu es trop loin (tu effleures) ou trop près (tu écrases).",
+    "url": "https://www.youtube.com/watch?v=tTTzT8F9SIc",
+    "duration": null,
+    "week": 1,
+    "day": 3,
+    "order": 3
+   },
+   {
+    "title": "Préparation esquive",
+    "description": "3×2 min · prépare l'esquive avant même qu'il frappe.\n\nL'esquive se prépare : tu lis l'épaule, tu bouges avant que le coup parte.",
+    "url": "https://www.youtube.com/watch?v=-DFEyDqgxZY",
+    "duration": null,
+    "week": 1,
+    "day": 4,
+    "order": 4
+   },
+   {
+    "title": "Préparation d’attaque en boxe comment faire ? Voici la réponse",
+    "description": "3×2 min · prépare ton attaque, crée l'ouverture.\n\nOn ne frappe pas au hasard : tu provoques la réaction, puis tu punis l'ouverture.",
+    "url": "https://www.youtube.com/watch?v=DB4zgJCs2hg",
+    "duration": null,
+    "week": 1,
+    "day": 5,
+    "order": 5
+   },
+   {
+    "title": "Casser la distance contre un plus grand",
+    "description": "3×2 min (déb/inter) ou 3×3 (avancé), repos 45-60 s · assis sur tes appuis, coupe la route, gêne avec le bras.\n\nContre un plus grand tu ne poursuis pas, tu coupes sa route. Reste bas et entre intelligemment.",
+    "url": "https://www.youtube.com/watch?v=1qlidkWIRzk",
+    "duration": null,
+    "week": 1,
+    "day": 6,
+    "order": 6
+   }
+  ]
+ },
+ {
+  "title": "Module 7 : Attitude & réactivité en combat",
+  "description": "Module 7 : Attitude & réactivité en combat — 8 vidéos",
+  "level": "beginner",
+  "category": "technique",
+  "duration": 2,
+  "videos": [
+   {
+    "title": "Position de la tête boxe",
+    "description": "3×2 min · garde la tête mobile et le menton rentré.\n\nUne tête immobile est une cible. Bouge-la en permanence, même à l'arrêt.",
+    "url": "https://www.youtube.com/watch?v=O5UWQmgnZTE",
+    "duration": null,
+    "week": 1,
+    "day": 1,
+    "order": 1
+   },
+   {
+    "title": "relâchement boxe",
+    "description": "3×2 min · relâche épaules et bras entre les coups.\n\nUn boxeur crispé est lent et se vide. La puissance vient du relâchement.",
+    "url": "https://www.youtube.com/watch?v=Gjfwf9vAZck",
+    "duration": null,
+    "week": 1,
+    "day": 2,
+    "order": 2
+   },
+   {
+    "title": "Exercice reflexes boxe",
+    "description": "3×2 min · exercices de réflexe (réaction à un signal).\n\nLe réflexe se travaille. Plus tu réagis vite à l'entraînement, plus tu anticipes.",
+    "url": "https://www.youtube.com/watch?v=dLVib4uyx6w",
+    "duration": null,
+    "week": 1,
+    "day": 3,
+    "order": 3
+   },
+   {
+    "title": "shadow reflexe boxe",
+    "description": "3×2 min · shadow réflexe, réagis à un adversaire imaginé.\n\nRéagir à un vrai timing, même imaginaire, construit ta vitesse de réaction.",
+    "url": "https://www.youtube.com/watch?v=FfUgVBFcB6A",
+    "duration": null,
+    "week": 1,
+    "day": 4,
+    "order": 4
+   },
+   {
+    "title": "Shadow boxing boxe",
+    "description": "3×2 min · shadow boxing technique et fluide.\n\nLe shadow, c'est ton labo. Ce que tu y répètes ressort en combat.",
+    "url": "https://www.youtube.com/watch?v=5VC0-a90pNk",
+    "duration": null,
+    "week": 1,
+    "day": 5,
+    "order": 5
+   },
+   {
+    "title": "Shadow boxing libre",
+    "description": "3×2 min · shadow libre, exprime-toi sans contrainte.\n\nLe shadow libre développe ton style. Joue, invente, ose des angles.",
+    "url": "https://www.youtube.com/watch?v=phTXCgop9MA",
+    "duration": null,
+    "week": 1,
+    "day": 6,
+    "order": 6
+   },
+   {
+    "title": "Conseil shadow",
+    "description": "Conseils · applique-les dès ton prochain shadow.\n\nUn bon shadow n'est pas un échauffement mou. C'est du combat sans adversaire.",
+    "url": "https://www.youtube.com/watch?v=vXQHAkLA1MM",
+    "duration": null,
+    "week": 1,
+    "day": 7,
+    "order": 7
+   },
+   {
+    "title": "Exercice vitesse boxe",
+    "description": "3×2 min · travail de vitesse d'exécution.\n\nLa vitesse tue plus que la force. Un coup vu à temps est un coup évité.",
+    "url": "https://www.youtube.com/watch?v=54ocA31ZydM",
+    "duration": null,
+    "week": 1,
+    "day": 8,
+    "order": 8
+   }
+  ]
+ },
+ {
+  "title": "Module 8 : Séances guidées (15-20min)",
+  "description": "Module 8 : Séances guidées (15-20min) — 5 vidéos",
+  "level": "beginner",
+  "category": "conditioning",
+  "duration": 1,
+  "videos": [
+   {
+    "title": "Séance 1 : exercices de base combinaisons",
+    "description": "Séance guidée 15-20 min · exercices de base et combinaisons.\n\nSuis la séance en entier. La régularité bat l'intensité ponctuelle.",
+    "url": "https://www.youtube.com/watch?v=OnT-3d8HBIc",
+    "duration": null,
+    "week": 1,
+    "day": 1,
+    "order": 1
+   },
+   {
+    "title": "Fractionné au shadow",
+    "description": "Séance cardio 15-20 min · fractionné au shadow (explosivité).\n\nLe fractionné construit le souffle du sparring : intense, court, répété.",
+    "url": "https://www.youtube.com/watch?v=jVfe3ppvkEM",
+    "duration": null,
+    "week": 1,
+    "day": 2,
+    "order": 2
+   },
+   {
+    "title": "Circuit HIIT",
+    "description": "Circuit HIIT 15-20 min · enchaîne les stations sans traîner.\n\nLe HIIT forge le gaz. En boxe, le mieux gazé gagne les derniers rounds.",
+    "url": "https://www.youtube.com/watch?v=Zxj3dtlqgT8",
+    "duration": null,
+    "week": 1,
+    "day": 3,
+    "order": 3
+   },
+   {
+    "title": "Simulation de combat avec shadow",
+    "description": "Séance 15-20 min · simulation de combat au shadow avancé.\n\nSimule le vrai : rounds, pression, fatigue. Ton corps apprend le combat.",
+    "url": "https://www.youtube.com/watch?v=jLZm4q49bno",
+    "duration": null,
+    "week": 1,
+    "day": 4,
+    "order": 4
+   },
+   {
+    "title": "Séance 6 : Abdos du boxeur",
+    "description": "Séance abdos 15-20 min · gainage et rotation.\n\nLes abdos du boxeur encaissent et transmettent la puissance. Ne les néglige pas.",
+    "url": "https://www.youtube.com/watch?v=0KILiOn52zA",
+    "duration": null,
+    "week": 1,
+    "day": 5,
+    "order": 5
+   }
+  ]
+ },
+ {
+  "title": "Module 9 : Renforcement physique spécifique boxe",
+  "description": "Module 9 : Renforcement physique spécifique boxe — 43 vidéos",
+  "level": "beginner",
+  "category": "conditioning",
+  "duration": 9,
+  "videos": [
+   {
+    "title": "Tyson push ups",
+    "description": "4×8-12 pompes explosives (type Mike Tyson).\n\nLa pompe explosive construit la détente des bras. C'est la puissance de frappe.",
+    "url": "https://www.youtube.com/watch?v=6HqivqXx_68",
+    "duration": null,
+    "week": 1,
+    "day": 1,
+    "order": 1
+   },
+   {
+    "title": "Pompe militaire",
+    "description": "4×10-15 pompes militaires, corps gainé.\n\nGainage serré du début à la fin. Si le bassin tombe, l'exo ne sert plus à rien.",
+    "url": "https://www.youtube.com/watch?v=c6yLoCTwijE",
+    "duration": null,
+    "week": 1,
+    "day": 2,
+    "order": 2
+   },
+   {
+    "title": "Pompe prise neutre",
+    "description": "4×10-15 pompes prise neutre (mains serrées).\n\nLa prise neutre cible les triceps : la vraie force de poussée du direct.",
+    "url": "https://www.youtube.com/watch?v=prMLRoMU4zY",
+    "duration": null,
+    "week": 1,
+    "day": 3,
+    "order": 3
+   },
+   {
+    "title": "Pompe claqué",
+    "description": "4×6-10 pompes claquées.\n\nPousse assez fort pour décoller les mains. C'est de l'explosivité pure.",
+    "url": "https://www.youtube.com/watch?v=DZRuOn2fgaw",
+    "duration": null,
+    "week": 1,
+    "day": 4,
+    "order": 4
+   },
+   {
+    "title": "Dips au sol",
+    "description": "4×10-15 dips au sol.\n\nLes dips renforcent l'arrière du bras : le verrou de tes coups longs.",
+    "url": "https://www.youtube.com/watch?v=ZgliyVnWpw4",
+    "duration": null,
+    "week": 1,
+    "day": 5,
+    "order": 5
+   },
+   {
+    "title": "Soulevé de terre",
+    "description": "4×6-10 soulevés de terre, dos droit.\n\nLe dos droit ou rien. Le soulevé construit la chaîne qui transmet la puissance.",
+    "url": "https://www.youtube.com/watch?v=oWY0MxdIeas",
+    "duration": null,
+    "week": 1,
+    "day": 6,
+    "order": 6
+   },
+   {
+    "title": "Soulevé de terre jambe tendu",
+    "description": "4×8-12 soulevés jambes tendues.\n\nCible les ischios et le bas du dos : ta base de stabilité en garde.",
+    "url": "https://www.youtube.com/watch?v=URPmxpD8SxE",
+    "duration": null,
+    "week": 1,
+    "day": 7,
+    "order": 7
+   },
+   {
+    "title": "Squat à la barre",
+    "description": "4×8-12 squats à la barre.\n\nLes jambes sont ton moteur. Pas de puissance de frappe sans jambes solides.",
+    "url": "https://www.youtube.com/watch?v=Nw1u4sShQ6c",
+    "duration": null,
+    "week": 1,
+    "day": 8,
+    "order": 8
+   },
+   {
+    "title": "Gobelet squat",
+    "description": "4×10-15 gobelet squats.\n\nLe gobelet garde le buste droit : parfait pour apprendre le squat propre.",
+    "url": "https://www.youtube.com/watch?v=WexI1nQuGfA",
+    "duration": null,
+    "week": 1,
+    "day": 9,
+    "order": 9
+   },
+   {
+    "title": "Hip thrust",
+    "description": "4×12-15 hip thrusts.\n\nLes fessiers propulsent tes rotations de hanches. Sous-estimés, essentiels.",
+    "url": "https://www.youtube.com/watch?v=t_zmG0sQ0r4",
+    "duration": null,
+    "week": 1,
+    "day": 10,
+    "order": 10
+   },
+   {
+    "title": "Fente bulgare",
+    "description": "4×8-10 fentes bulgares par jambe.\n\nLa fente bulgare corrige les déséquilibres jambe forte / jambe faible.",
+    "url": "https://www.youtube.com/watch?v=zWmCDz88X8o",
+    "duration": null,
+    "week": 1,
+    "day": 11,
+    "order": 11
+   },
+   {
+    "title": "Fente sautée",
+    "description": "4×8-10 fentes sautées.\n\nExplosivité + équilibre. Tes appuis deviennent réactifs et puissants.",
+    "url": "https://www.youtube.com/watch?v=Yk_N5Ewwv9E",
+    "duration": null,
+    "week": 1,
+    "day": 12,
+    "order": 12
+   },
+   {
+    "title": "Jump squat",
+    "description": "4×10-15 jump squats.\n\nLe jump squat, c'est la détente des jambes qui casse la distance d'un bond.",
+    "url": "https://www.youtube.com/watch?v=EErhfShum3c",
+    "duration": null,
+    "week": 1,
+    "day": 13,
+    "order": 13
+   },
+   {
+    "title": "Jump box",
+    "description": "4×8-10 jump box.\n\nSauter sur la box développe la puissance explosive des appuis.",
+    "url": "https://www.youtube.com/watch?v=uvOKin7U5sc",
+    "duration": null,
+    "week": 1,
+    "day": 14,
+    "order": 14
+   },
+   {
+    "title": "Saut vertical",
+    "description": "4×6-10 sauts verticaux max.\n\nCherche la hauteur max à chaque saut. Explosivité, pas volume.",
+    "url": "https://www.youtube.com/watch?v=nMAF4dIIWW0",
+    "duration": null,
+    "week": 1,
+    "day": 15,
+    "order": 15
+   },
+   {
+    "title": "Saut latéraux skater",
+    "description": "4×20-30 s sauts latéraux skater.\n\nLe pas de patineur bosse tes appuis latéraux : tes esquives de côté.",
+    "url": "https://www.youtube.com/watch?v=iyX92TRKNQ0",
+    "duration": null,
+    "week": 1,
+    "day": 16,
+    "order": 16
+   },
+   {
+    "title": "Burpee",
+    "description": "4×10-15 burpees.\n\nLe burpee, c'est le cardio total du boxeur. Ça brûle mais ça paie sur le ring.",
+    "url": "https://www.youtube.com/watch?v=a9rJeW8O8M4",
+    "duration": null,
+    "week": 1,
+    "day": 17,
+    "order": 17
+   },
+   {
+    "title": "Mountain climber",
+    "description": "4×30-40 s mountain climbers rapides.\n\nCardio + gainage. Hanches basses, le tronc reste dur, tu ne cambres pas.",
+    "url": "https://www.youtube.com/watch?v=cQpyfWZ_7xE",
+    "duration": null,
+    "week": 1,
+    "day": 18,
+    "order": 18
+   },
+   {
+    "title": "Mountain climber",
+    "description": "4×30-40 s mountain climbers (variante rythme).\n\nGarde le rythme régulier. Le gainage prime sur la vitesse.",
+    "url": "https://www.youtube.com/watch?v=3MJf8TH9B8g",
+    "duration": null,
+    "week": 1,
+    "day": 19,
+    "order": 19
+   },
+   {
+    "title": "Sprint sur tapis curve",
+    "description": "4×20-30 s sprint sur tapis curve.\n\nLe sprint construit ton explosivité et ton gaz de fin de round.",
+    "url": "https://www.youtube.com/watch?v=uoW4O2akpbA",
+    "duration": null,
+    "week": 1,
+    "day": 20,
+    "order": 20
+   },
+   {
+    "title": "Assault bike",
+    "description": "4×30-45 s assault bike intense.\n\nL'assault bike vide tout le corps. Parfait pour simuler l'effort du combat.",
+    "url": "https://www.youtube.com/watch?v=G654_kyaOzA",
+    "duration": null,
+    "week": 1,
+    "day": 21,
+    "order": 21
+   },
+   {
+    "title": "Swing",
+    "description": "4×10-12 swings kettlebell.\n\nLe swing, c'est la hanche qui claque : le même geste que ta rotation de frappe.",
+    "url": "https://www.youtube.com/watch?v=xiMPWC2MUEM",
+    "duration": null,
+    "week": 1,
+    "day": 22,
+    "order": 22
+   },
+   {
+    "title": "Médecine ball slam",
+    "description": "4×8-10 medicine ball slams.\n\nFrappe le sol de toute ta puissance. Le slam transfère force du haut vers le bas.",
+    "url": "https://www.youtube.com/watch?v=Hkumn4RNxI0",
+    "duration": null,
+    "week": 1,
+    "day": 23,
+    "order": 23
+   },
+   {
+    "title": "Medicine ball rotation punch",
+    "description": "4×8-10 par côté · medicine ball rotation punch.\n\nLa rotation explosive médecine ball, c'est ton crochet et ton cross en musculation.",
+    "url": "https://www.youtube.com/watch?v=0X2E5ocu1ss",
+    "duration": null,
+    "week": 1,
+    "day": 24,
+    "order": 24
+   },
+   {
+    "title": "Landmine rotations crochet",
+    "description": "4×8-10 par côté · landmine rotations crochet.\n\nLa landmine reproduit la trajectoire du crochet en charge. Puissance ciblée.",
+    "url": "https://www.youtube.com/watch?v=Pl9epKC3sy0",
+    "duration": null,
+    "week": 1,
+    "day": 25,
+    "order": 25
+   },
+   {
+    "title": "Landmine punch",
+    "description": "4×8-10 par bras · landmine punch.\n\nLe landmine punch renforce la poussée du direct sous charge.",
+    "url": "https://www.youtube.com/watch?v=T6G89aoHyTI",
+    "duration": null,
+    "week": 1,
+    "day": 26,
+    "order": 26
+   },
+   {
+    "title": "Wood shop",
+    "description": "4×10-12 par côté · wood chop (bûcheron).\n\nLe geste du bûcheron muscle les obliques : ta puissance de rotation.",
+    "url": "https://www.youtube.com/watch?v=Z4uLLQRyp5M",
+    "duration": null,
+    "week": 1,
+    "day": 27,
+    "order": 27
+   },
+   {
+    "title": "Russian twist",
+    "description": "4×20-30 russian twists.\n\nLes obliques tournent tes coups. Contrôlé, pas balancé n'importe comment.",
+    "url": "https://www.youtube.com/watch?v=skLFurfxkdQ",
+    "duration": null,
+    "week": 1,
+    "day": 28,
+    "order": 28
+   },
+   {
+    "title": "V crunch",
+    "description": "4×12-20 V crunch.\n\nLe V crunch construit l'abdo qui encaisse et qui relie haut et bas.",
+    "url": "https://www.youtube.com/watch?v=5yq4cHwxifY",
+    "duration": null,
+    "week": 1,
+    "day": 29,
+    "order": 29
+   },
+   {
+    "title": "Hollow hold",
+    "description": "4×20-40 s hollow hold.\n\nLe hollow, c'est le gainage total. Bas du dos plaqué au sol, jamais décollé.",
+    "url": "https://www.youtube.com/watch?v=3MjP8vjvsSM",
+    "duration": null,
+    "week": 1,
+    "day": 30,
+    "order": 30
+   },
+   {
+    "title": "Gainage statique",
+    "description": "4×30-60 s gainage statique.\n\nTiens la planche sans casser le bassin. Le gainage protège tes côtes des coups.",
+    "url": "https://www.youtube.com/watch?v=gFZLdLqY9T0",
+    "duration": null,
+    "week": 1,
+    "day": 31,
+    "order": 31
+   },
+   {
+    "title": "Gainage dynamique hanches balancées",
+    "description": "4×30-40 s gainage dynamique hanches balancées.\n\nLe gainage bouge en combat. Apprends à rester dur en mouvement.",
+    "url": "https://www.youtube.com/watch?v=D4aJaMEcxxA",
+    "duration": null,
+    "week": 1,
+    "day": 32,
+    "order": 32
+   },
+   {
+    "title": "Gainage quadrupède",
+    "description": "4×20-30 s gainage quadrupède.\n\nStabilité du tronc à quatre appuis : la base de tous les transferts de force.",
+    "url": "https://www.youtube.com/watch?v=3_2-IIKziCg",
+    "duration": null,
+    "week": 1,
+    "day": 33,
+    "order": 33
+   },
+   {
+    "title": "Gainage latéral lève de jambe",
+    "description": "4×20-30 s par côté · gainage latéral lève de jambe.\n\nLe gainage latéral tient tes flancs : la zone où le crochet au corps fait mal.",
+    "url": "https://www.youtube.com/watch?v=RvijVM3PpSU",
+    "duration": null,
+    "week": 1,
+    "day": 34,
+    "order": 34
+   },
+   {
+    "title": "Planche de l’ours",
+    "description": "4×20-30 s planche de l'ours.\n\nLa planche de l'ours, genoux décollés : gainage intense de tout le tronc.",
+    "url": "https://www.youtube.com/watch?v=Wc7T3r-Eaxw",
+    "duration": null,
+    "week": 1,
+    "day": 35,
+    "order": 35
+   },
+   {
+    "title": "Planche de l’ours kick back",
+    "description": "4×8-10 par côté · planche de l'ours kick back.\n\nAjoute l'extension : gainage + fessiers, stabilité et puissance ensemble.",
+    "url": "https://www.youtube.com/watch?v=hknulJB8d4Y",
+    "duration": null,
+    "week": 1,
+    "day": 36,
+    "order": 36
+   },
+   {
+    "title": "Planche glisser",
+    "description": "4×8-12 planche glissée (sliders).\n\nLe glissé casse la routine du gainage et recrute plus profond.",
+    "url": "https://www.youtube.com/watch?v=aOgBPm_PDd0",
+    "duration": null,
+    "week": 1,
+    "day": 37,
+    "order": 37
+   },
+   {
+    "title": "Demi redressement + crochet",
+    "description": "4×10-15 demi-redressements + crochet.\n\nCombine abdo et frappe : tu montes et tu places un crochet. Gainage actif.",
+    "url": "https://www.youtube.com/watch?v=Y22Y8-ajM2k",
+    "duration": null,
+    "week": 1,
+    "day": 38,
+    "order": 38
+   },
+   {
+    "title": "Shoulder tap",
+    "description": "4×20-30 s shoulder taps.\n\nTouche l'épaule sans balancer le bassin. Anti-rotation : ta stabilité de garde.",
+    "url": "https://www.youtube.com/watch?v=WESbCqux-Tc",
+    "duration": null,
+    "week": 1,
+    "day": 39,
+    "order": 39
+   },
+   {
+    "title": "Rowing",
+    "description": "4×10-12 rowing.\n\nLe rowing muscle le dos qui ramène tes coups et tient ta posture de garde.",
+    "url": "https://www.youtube.com/watch?v=X66xa1V4GSo",
+    "duration": null,
+    "week": 1,
+    "day": 40,
+    "order": 40
+   },
+   {
+    "title": "Fractionné directs(jab/cross)",
+    "description": "6-8×(20 s directs / 10 s repos) · fractionné jab-cross.\n\nFractionne tes directs à fond : c'est le gaz spécifique de l'attaque longue.",
+    "url": "https://www.youtube.com/watch?v=szJf57hnZ9A",
+    "duration": null,
+    "week": 1,
+    "day": 41,
+    "order": 41
+   },
+   {
+    "title": "Fractionné crochets",
+    "description": "6-8×(20 s crochets / 10 s repos) · fractionné crochets.\n\nEnchaîne les crochets en explosivité courte. Souffle + puissance de côté.",
+    "url": "https://www.youtube.com/watch?v=VjXcY0d5V7M",
+    "duration": null,
+    "week": 1,
+    "day": 42,
+    "order": 42
+   },
+   {
+    "title": "Fractionné uppercut",
+    "description": "6-8×(20 s uppercuts / 10 s repos) · fractionné uppercuts.\n\nL'uppercut fractionné bosse les jambes et le souffle en même temps.",
+    "url": "https://www.youtube.com/watch?v=t7sX1A5iIrQ",
+    "duration": null,
+    "week": 1,
+    "day": 43,
+    "order": 43
+   }
+  ]
+ },
+ {
+  "title": "Module 10 : Mindset & confiance en soi",
+  "description": "Module 10 : Mindset & confiance en soi — 2 vidéos",
+  "level": "beginner",
+  "category": "technique",
+  "duration": 1,
+  "videos": [
+   {
+    "title": "Exercise pour ne plus avoir peur des coups",
+    "description": "3×2 min · exercice progressif pour accepter le contact.\n\nLa peur des coups vient du réflexe de fermer les yeux. On la désamorce par l'habitude.",
+    "url": "https://www.youtube.com/watch?v=Edhqlu5icPc",
+    "duration": null,
+    "week": 1,
+    "day": 1,
+    "order": 1
+   },
+   {
+    "title": "3 exercice pour vaincre la peur des coups",
+    "description": "3 exercices ciblés · à répéter jusqu'à ce que le contact devienne normal.\n\nTu ne supprimes pas la peur, tu apprends à agir avec. C'est ça, la confiance.",
+    "url": "https://www.youtube.com/watch?v=Y4A_RihL82U",
+    "duration": null,
+    "week": 1,
+    "day": 2,
+    "order": 2
+   }
+  ]
+ },
+ {
+  "title": "Module 11 : Patte d'Ours Digital",
+  "description": "Module 11 : Patte d'Ours Digital — 1 vidéo",
+  "level": "advanced",
+  "category": "technique",
+  "duration": 1,
+  "videos": [
+   {
+    "title": "Séance guidée patte d’ours",
+    "description": "Séance guidée patte d'ours · suis les enchaînements rythmés.\n\nLa patte d'ours digitale remplace le coach : tu réagis à l'appel, tu enchaînes.",
+    "url": "https://www.youtube.com/watch?v=ogcCq-Nr4MU",
+    "duration": null,
+    "week": 1,
+    "day": 1,
+    "order": 1
+   }
+  ]
+ },
+ {
+  "title": "Module 12 : Coordination boxe",
+  "description": "Module 12 : Coordination boxe — 2 vidéos",
+  "level": "beginner",
+  "category": "technique",
+  "duration": 1,
+  "videos": [
+   {
+    "title": "coordination de boxe",
+    "description": "3×2 min · exercices de coordination bras/jambes.\n\nFrapper et bouger en même temps, ça se coordonne. Sinon tu choisis l'un ou l'autre.",
+    "url": "https://www.youtube.com/watch?v=EwKZv_cVoXc",
+    "duration": null,
+    "week": 1,
+    "day": 1,
+    "order": 1
+   },
+   {
+    "title": "croisé coordination boxe",
+    "description": "3×2 min · coordination croisée dissociée.\n\nDissocier haut et bas, c'est pouvoir défendre en bas en attaquant en haut.",
+    "url": "https://www.youtube.com/watch?v=NrDWFI-wBxI",
+    "duration": null,
+    "week": 1,
+    "day": 2,
+    "order": 2
+   }
+  ]
+ }
+]

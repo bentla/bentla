@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useSession } from "next-auth/react";
-import { Video, Send, X } from "lucide-react";
+import { Video, X, MessageSquare, ChevronLeft, Plus } from "lucide-react";
 
 interface Message {
   id: string;
@@ -169,7 +169,7 @@ export function ChatView({ targetUserId }: ChatViewProps) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           receiverId: selectedUserId,
-          content: newMessage || (videoUrl ? "📹 Vidéo" : ""),
+          content: newMessage || (videoUrl ? "Vidéo" : ""),
           videoUrl,
         }),
       });
@@ -204,7 +204,7 @@ export function ChatView({ targetUserId }: ChatViewProps) {
   const selectedConv = conversations.find((c) => c.user.id === selectedUserId);
 
   return (
-    <div style={{ height: "100vh", display: "flex", flexDirection: "column", overflow: "hidden" }}>
+    <div className={selectedUserId ? "chat chat-open" : "chat"} style={{ display: "flex", flexDirection: "column", overflow: "hidden" }}>
       {/* Add contact modal */}
       {showAddContact && isCoach && (
         <div style={{
@@ -233,7 +233,7 @@ export function ChatView({ targetUserId }: ChatViewProps) {
 
       <div style={{ display: "flex", flex: 1, overflow: "hidden" }}>
         {/* Conversations list */}
-        <div style={{
+        <div className="chat-list" style={{
           width: 280, flexShrink: 0,
           borderRight: "1px solid rgba(255,255,255,0.06)",
           display: "flex", flexDirection: "column",
@@ -255,7 +255,7 @@ export function ChatView({ targetUserId }: ChatViewProps) {
                   display: "flex", alignItems: "center", justifyContent: "center"
                 }}
                 title="Ajouter un athlète"
-              >+</button>
+              ><Plus size={16} /></button>
             )}
           </div>
 
@@ -271,7 +271,7 @@ export function ChatView({ targetUserId }: ChatViewProps) {
                       onClick={() => setShowAddContact(true)}
                       style={{ color: "#7501D9", background: "none", border: "none", cursor: "pointer", fontSize: 13 }}
                     >
-                      + Ajouter un athlète
+                      Ajouter un athlète
                     </button>
                   </div>
                 )}
@@ -319,10 +319,10 @@ export function ChatView({ targetUserId }: ChatViewProps) {
         </div>
 
         {/* Chat area */}
-        <div style={{ flex: 1, display: "flex", flexDirection: "column", overflow: "hidden" }}>
+        <div className="chat-thread" style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", overflow: "hidden" }}>
           {!selectedUserId ? (
             <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: 12, color: "#555" }}>
-              <div style={{ fontSize: 48 }}>💬</div>
+              <MessageSquare size={44} strokeWidth={1} />
               <p style={{ fontSize: 14 }}>Sélectionnez une conversation</p>
             </div>
           ) : (
@@ -334,6 +334,7 @@ export function ChatView({ targetUserId }: ChatViewProps) {
                 display: "flex", alignItems: "center", gap: 14,
                 background: "#111111"
               }}>
+                <button className="chat-back" onClick={() => setSelectedUserId(null)} aria-label="Retour aux conversations"><ChevronLeft size={22} /></button>
                 {selectedConv ? (
                   <>
                     <Avatar name={selectedConv.user.name} />
@@ -355,7 +356,7 @@ export function ChatView({ targetUserId }: ChatViewProps) {
                   <div style={{ textAlign: "center", color: "#555", fontSize: 13 }}>Chargement...</div>
                 ) : messages.length === 0 ? (
                   <div style={{ textAlign: "center", color: "#555", fontSize: 13, marginTop: 40 }}>
-                    Démarrez la conversation 👊
+                    Démarrez la conversation
                   </div>
                 ) : (
                   messages.map((msg) => {
@@ -375,7 +376,7 @@ export function ChatView({ targetUserId }: ChatViewProps) {
                             fontSize: 14, lineHeight: 1.5,
                             boxShadow: isMe ? "0 2px 12px rgba(117,1,217,0.3)" : "none"
                           }}>
-                            {msg.content !== "📹 Vidéo" && msg.content}
+                            {!(msg.videoUrl && msg.content.endsWith("Vidéo") && msg.content.length < 9) && msg.content}
                             {msg.videoUrl && <VideoMessage url={msg.videoUrl} />}
                           </div>
                           <div style={{ color: "#444", fontSize: 10, marginTop: 3, textAlign: isMe ? "right" : "left" }}>
@@ -419,7 +420,7 @@ export function ChatView({ targetUserId }: ChatViewProps) {
 
               {/* Input */}
               <div style={{
-                padding: "12px 24px 16px",
+                padding: "12px 12px 16px",
                 borderTop: "1px solid rgba(255,255,255,0.06)",
                 background: "#111111",
                 display: "flex", gap: 10, alignItems: "flex-end"
@@ -450,7 +451,7 @@ export function ChatView({ targetUserId }: ChatViewProps) {
                   onChange={(e) => setNewMessage(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && sendMessage()}
                   placeholder={pendingVideo ? "Ajouter un commentaire..." : "Écrire un message..."}
-                  style={{ flex: 1, padding: "12px 16px", fontSize: 14, borderRadius: 10 }}
+                  style={{ flex: 1, minWidth: 0, padding: "12px 16px", fontSize: 14, borderRadius: 10 }}
                 />
                 <button
                   onClick={sendMessage}

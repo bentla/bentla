@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
-import { Users, PlayCircle, MessageSquare, Clock } from "lucide-react";
+import { Users, PlayCircle, MessageSquare, Clock, ChevronRight } from "lucide-react";
 
 type View = "dashboard" | "programs" | "session" | "chat" | "profile";
 
@@ -121,7 +121,7 @@ export function DashboardView({ onNavigate, onOpenChat }: DashboardViewProps) {
   const clientData = !isCoach ? (data as ClientDashboard) : null;
 
   return (
-    <div style={{ padding: 32, maxWidth: 1100 }}>
+    <div className="page" style={{ padding: 32, maxWidth: 1100 }}>
       {/* Header */}
       <div style={{ marginBottom: 32 }}>
         <h1 style={{ fontSize: 36, marginBottom: 6 }}>
@@ -142,7 +142,7 @@ export function DashboardView({ onNavigate, onOpenChat }: DashboardViewProps) {
             <StatCard value={coachData.stats.messageCount} label="Messages non lus" Icon={MessageSquare} color="#FF8C00" />
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>
+          <div className="two-col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>
             {/* Upcoming sessions */}
             <div className="card" style={{ padding: 20 }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
@@ -151,7 +151,7 @@ export function DashboardView({ onNavigate, onOpenChat }: DashboardViewProps) {
                   onClick={() => onNavigate("session")}
                   style={{ color: "#7501D9", fontSize: 12, background: "none", border: "none", cursor: "pointer" }}
                 >
-                  Voir tout →
+                  Voir tout <ChevronRight size={12} style={{ display: "inline", verticalAlign: "middle" }} />
                 </button>
               </div>
               {coachData.upcomingSessions.length === 0 ? (
@@ -171,7 +171,7 @@ export function DashboardView({ onNavigate, onOpenChat }: DashboardViewProps) {
                   onClick={() => onNavigate("programs")}
                   style={{ color: "#7501D9", fontSize: 12, background: "none", border: "none", cursor: "pointer" }}
                 >
-                  Gérer →
+                  Gérer <ChevronRight size={12} style={{ display: "inline", verticalAlign: "middle" }} />
                 </button>
               </div>
               {!coachData.recentClients?.length ? (
@@ -225,7 +225,7 @@ export function DashboardView({ onNavigate, onOpenChat }: DashboardViewProps) {
             <StatCard value={clientData.unreadMessages || 0} label="Messages non lus" Icon={MessageSquare} color="#FF8C00" />
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>
+          <div className="two-col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>
             {/* Active programs */}
             <div className="card" style={{ padding: 20 }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
@@ -234,7 +234,7 @@ export function DashboardView({ onNavigate, onOpenChat }: DashboardViewProps) {
                   onClick={() => onNavigate("programs")}
                   style={{ color: "#7501D9", fontSize: 12, background: "none", border: "none", cursor: "pointer" }}
                 >
-                  Voir tout →
+                  Voir tout <ChevronRight size={12} style={{ display: "inline", verticalAlign: "middle" }} />
                 </button>
               </div>
               {!clientData.assignments?.length ? (
@@ -273,7 +273,7 @@ export function DashboardView({ onNavigate, onOpenChat }: DashboardViewProps) {
                   onClick={() => onNavigate("session")}
                   style={{ color: "#7501D9", fontSize: 12, background: "none", border: "none", cursor: "pointer" }}
                 >
-                  Voir tout →
+                  Voir tout <ChevronRight size={12} style={{ display: "inline", verticalAlign: "middle" }} />
                 </button>
               </div>
               {!clientData.upcomingSessions?.length ? (
