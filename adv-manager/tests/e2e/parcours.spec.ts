@@ -54,6 +54,12 @@ test("du formulaire public à l'acceptation du devis", async ({ page, browser })
   await page.waitForURL(/\/devis\/[0-9a-f-]+$/);
   // 200 m² ÷ 200 m²/h = 1 h à 30 €, relevé au minimum de 45 € + 5 € de déplacement, 4,33 passages.
   await expect(page.getByText(/216,50\s€/).first()).toBeVisible();
+  for (const width of [1440, 1280, 1024, 390]) { // les lignes restent dans leur carte
+    await page.setViewportSize({ width, height: 800 });
+    const over = await page.evaluate(() => Math.max(...[...document.querySelectorAll("form fieldset, form fieldset *")].map((e) => e.getBoundingClientRect().right - e.closest("form")!.getBoundingClientRect().right)));
+    expect(over, `${width} px`).toBeLessThanOrEqual(1);
+  }
+  await page.setViewportSize({ width: 1280, height: 720 });
   await page.getByRole("button", { name: /Valider/ }).click();
   await page.getByRole("button", { name: "Simuler l'envoi" }).click();
   await expect(page.getByText(/Envoi simulé/)).toBeVisible();
