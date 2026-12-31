@@ -31,6 +31,9 @@ async function main() {
     throw new Error("En production, définir COACH_EMAIL et COACH_PASSWORD");
   }
 
+  // Never re-import on restart: the coach may have edited or removed modules
+  if (realEmail && (await prisma.user.count({ where: { role: "coach" } }))) return;
+
   const coach = await prisma.user.upsert({
     where: { email: realEmail || "coach@demo.com" },
     update: {},
