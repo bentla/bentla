@@ -33,6 +33,8 @@ Importez le dépôt avec **Root Directory = `adv-manager`**. Renseignez les vari
 
 Conservez `APP_SECRET` en lieu sûr. Le changer invalide les liens déjà envoyés et impose de reconnecter les boîtes email.
 
+**Démonstration.** Avec `SEED_DEMO=true`, `DEMO_LOGIN_EMAIL` et `DEMO_LOGIN_PASSWORD`, chaque déploiement recrée l'organisation de démonstration : ce qui y a été saisi est perdu. Laissez `SEED_DEMO` absent sur une installation réelle.
+
 **Premier compte.** `SIGNUP_ENABLED=false` par défaut. Créez votre utilisateur dans Supabase > Authentication > Users : à sa première connexion, il crée son entreprise, puis invite son équipe depuis *Paramètres*.
 
 Contrôle : `https://VOTRE-APP/api/health` doit répondre.
