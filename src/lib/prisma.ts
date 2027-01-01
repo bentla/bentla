@@ -1,3 +1,4 @@
+import { pathToFileURL } from "url";
 import { PrismaClient } from "@prisma/client";
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const { PrismaLibSql } = require("@prisma/adapter-libsql");
@@ -8,7 +9,7 @@ const globalForPrisma = globalThis as unknown as {
 };
 
 function createPrisma() {
-  const adapter = new PrismaLibSql({ url: `file://${dbPath}` });
+  const adapter = new PrismaLibSql({ url: pathToFileURL(dbPath).href });
   return new PrismaClient({ adapter });
 }
 

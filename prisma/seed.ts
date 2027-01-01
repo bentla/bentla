@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
+import { pathToFileURL } from "url";
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import library from "./data/library.json";
@@ -6,7 +7,7 @@ import { dbPath } from "../src/lib/paths";
 
 const { PrismaLibSql } = require("@prisma/adapter-libsql");
 
-const adapter = new PrismaLibSql({ url: `file://${dbPath}` });
+const adapter = new PrismaLibSql({ url: pathToFileURL(dbPath).href });
 const prisma = new PrismaClient({ adapter });
 
 async function importLibrary(coachId: string) {
