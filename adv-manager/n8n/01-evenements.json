@@ -1,0 +1,198 @@
+{
+  "id": "advManagerEvents",
+  "name": "ADV Manager 1 - Événements",
+  "active": false,
+  "nodes": [
+    {
+      "id": "40c1cb7d-750b-5660-883b-38b5a2981aaa",
+      "name": "Événement ADV Manager",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "adv-manager",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "webhookId": "d86b8a18-b557-5d04-bfca-7f323ef82b9d",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "advManagerEvt001",
+          "name": "ADV Manager - Événements"
+        }
+      }
+    },
+    {
+      "id": "749790e3-539e-5b73-9065-72686d79b176",
+      "name": "Configuration",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "37a6e44d-1799-57c0-af63-b91468648871",
+              "name": "app_url",
+              "value": "https://VOTRE-APPLICATION",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "73761d38-b2e4-592b-9802-5b458e1daa49",
+      "name": "Appeler ADV Manager",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.app_url }}/api/automation/tick",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ org_id: $json.body.org_id }) }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "advManagerApi001",
+          "name": "ADV Manager - API"
+        }
+      }
+    },
+    {
+      "id": "a0d56a0b-c801-5127-a9a5-9ade1fd6eac8",
+      "name": "Un échec ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        720,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "09100cb7-1fcc-5ccb-b19e-29a28eb7a8ff",
+              "leftValue": "={{ $json.failed }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7912d052-7325-5afb-92a5-8e55e5a89aad",
+      "name": "Signaler l'échec",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        960,
+        300
+      ],
+      "parameters": {
+        "errorMessage": "={{ $json.failed }} opération(s) en échec dans ADV Manager. Voir Automatisations et Intégrations."
+      }
+    },
+    {
+      "id": "1946c79d-f967-51a4-9649-9880f73a652f",
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        60
+      ],
+      "parameters": {
+        "content": "## Réaction immédiate\nNouvelle demande, visite confirmée, réponse reçue : accusés de réception et confirmations.\nLes délais, le nombre de relances, la validation et l'arrêt se règlent dans ADV Manager > Automatisations. n8n déclenche, l'application décide et vérifie chaque condition d'arrêt juste avant l'envoi.",
+        "width": 620,
+        "height": 180
+      }
+    }
+  ],
+  "connections": {
+    "Événement ADV Manager": {
+      "main": [
+        [
+          {
+            "node": "Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configuration": {
+      "main": [
+        [
+          {
+            "node": "Appeler ADV Manager",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Appeler ADV Manager": {
+      "main": [
+        [
+          {
+            "node": "Un échec ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Un échec ?": {
+      "main": [
+        [
+          {
+            "node": "Signaler l'échec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Paris"
+  },
+  "pinData": {}
+}

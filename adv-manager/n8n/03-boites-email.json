@@ -1,0 +1,216 @@
+{
+  "id": "advManagerMail01",
+  "name": "ADV Manager 3 - Lecture des boîtes email",
+  "active": false,
+  "nodes": [
+    {
+      "id": "1fff1334-165c-5e3a-baae-7c1872111490",
+      "name": "Planification",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bcf0b839-698c-56a5-bee6-a1ed69ab78ba",
+      "name": "Tester maintenant",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        480
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "328b316d-8389-5229-b2e6-285a299b93a9",
+      "name": "Configuration",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8b95a61c-4d27-5be5-852c-41c627fccfc4",
+              "name": "app_url",
+              "value": "https://VOTRE-APPLICATION",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "cc847c47-6973-554c-9d35-6c5dd63cfa97",
+      "name": "Appeler ADV Manager",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.app_url }}/api/automation/mailboxes",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ '{}' }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "advManagerApi001",
+          "name": "ADV Manager - API"
+        }
+      }
+    },
+    {
+      "id": "a80f8af0-99ba-5601-82a9-9b70c1ab08e7",
+      "name": "Un échec ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        720,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3552510f-3600-5962-9e82-a42d5459a7f4",
+              "leftValue": "={{ $json.failed }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "2e76d5db-ae7a-51ff-80d0-122b37fbf7d3",
+      "name": "Signaler l'échec",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        960,
+        300
+      ],
+      "parameters": {
+        "errorMessage": "={{ $json.failed }} opération(s) en échec dans ADV Manager. Voir Automatisations et Intégrations."
+      }
+    },
+    {
+      "id": "933bf5d3-c599-5677-aaee-4d1b5e59c7d9",
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        60
+      ],
+      "parameters": {
+        "content": "## Toutes les 5 minutes\nLit Gmail et Outlook, puis relance. Une réponse reçue arrête la relance prévue.",
+        "width": 620,
+        "height": 180
+      }
+    }
+  ],
+  "connections": {
+    "Planification": {
+      "main": [
+        [
+          {
+            "node": "Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configuration": {
+      "main": [
+        [
+          {
+            "node": "Appeler ADV Manager",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Appeler ADV Manager": {
+      "main": [
+        [
+          {
+            "node": "Un échec ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Un échec ?": {
+      "main": [
+        [
+          {
+            "node": "Signaler l'échec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tester maintenant": {
+      "main": [
+        [
+          {
+            "node": "Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Paris"
+  },
+  "pinData": {}
+}

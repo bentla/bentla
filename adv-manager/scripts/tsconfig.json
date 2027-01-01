@@ -1,0 +1,4 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "baseUrl": "..", "paths": { "@/*": ["./src/*"], "server-only": ["./tests/empty.ts"] } }
+}

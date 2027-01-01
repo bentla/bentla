@@ -1,0 +1,216 @@
+{
+  "id": "advManagerTick01",
+  "name": "ADV Manager 2 - Relances planifiées",
+  "active": false,
+  "nodes": [
+    {
+      "id": "c845f362-7caf-5c9f-a027-130c8f882e6d",
+      "name": "Planification",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bacd0bd0-93ed-5aaf-bb44-d68b72ee85f6",
+      "name": "Tester maintenant",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        480
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "fb822396-5fa7-534c-add3-cad445a6969e",
+      "name": "Configuration",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b6d4ccae-b842-5528-8b4d-912243ea7ce3",
+              "name": "app_url",
+              "value": "https://VOTRE-APPLICATION",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "ac78f0ec-b58b-5b1e-9017-57c0b267a475",
+      "name": "Appeler ADV Manager",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.app_url }}/api/automation/tick",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ '{}' }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "advManagerApi001",
+          "name": "ADV Manager - API"
+        }
+      }
+    },
+    {
+      "id": "9f885ea1-39ee-5cb0-8421-219187767937",
+      "name": "Un échec ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        720,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d2c388ce-6dce-5a1d-baff-2f97e6c53746",
+              "leftValue": "={{ $json.failed }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "df832e87-1b64-52ec-ba67-5f5e89095af5",
+      "name": "Signaler l'échec",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        960,
+        300
+      ],
+      "parameters": {
+        "errorMessage": "={{ $json.failed }} opération(s) en échec dans ADV Manager. Voir Automatisations et Intégrations."
+      }
+    },
+    {
+      "id": "21aa2ecf-087d-5227-8747-c0cd6f1a53a0",
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        60
+      ],
+      "parameters": {
+        "content": "## Toutes les 15 minutes\nInformations manquantes, demandes non traitées, relances de devis, rappels de visite, contrats à échéance.\nLes délais, le nombre de relances, la validation et l'arrêt se règlent dans ADV Manager > Automatisations. n8n déclenche, l'application décide et vérifie chaque condition d'arrêt juste avant l'envoi.",
+        "width": 620,
+        "height": 180
+      }
+    }
+  ],
+  "connections": {
+    "Planification": {
+      "main": [
+        [
+          {
+            "node": "Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configuration": {
+      "main": [
+        [
+          {
+            "node": "Appeler ADV Manager",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Appeler ADV Manager": {
+      "main": [
+        [
+          {
+            "node": "Un échec ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Un échec ?": {
+      "main": [
+        [
+          {
+            "node": "Signaler l'échec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tester maintenant": {
+      "main": [
+        [
+          {
+            "node": "Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Paris"
+  },
+  "pinData": {}
+}
